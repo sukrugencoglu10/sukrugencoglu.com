@@ -2,9 +2,9 @@
 
 @theme {
   /* Renk Paleti — sg.com referanslı (WCAG AA uyumlu) */
-  --color-accent: #0b8032;
+  --color-accent: #12b347;
   --color-accent-light: #3ecf6a;
-  --color-accent-dark: #096b29;
+  --color-accent-dark: #0e933a;
 
   --color-yellow: #f4bd13;
   --color-yellow-light: #fcd84a;
@@ -37,9 +37,9 @@
   --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.08), 0 4px 16px rgba(0, 0, 0, 0.05);
   --shadow-card-hover:
     0 4px 12px rgba(0, 0, 0, 0.12), 0 16px 40px rgba(0, 0, 0, 0.08);
-  --shadow-btn: 0 2px 8px rgba(11, 128, 50, 0.35);
-  --color-orange: #c44600;
-  --color-orange-dark: #a83b00;
+  --shadow-btn: 0 2px 8px rgba(18, 179, 71, 0.35);
+  --color-orange: #ff6b00;
+  --color-orange-dark: #e56000;
 
   /* Animasyonlar */
   --animate-fade-up: fadeUp 0.6s ease-out both;
