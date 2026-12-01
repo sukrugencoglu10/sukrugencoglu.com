@@ -56,25 +56,15 @@ export default async function HomePage() {
       </div>
       <WorkSection initialProjects={projects} />
       <MantikhHaritasiSection belowDashboard={<ContactSection noWrapper />} />
-      {/* Masaüstünde mantık haritasının altında */}
-      <div id="hizmetlerimiz" className="hidden lg:block">
-        <AiServicesTeaser showCta={false} badge="+Plus Hizmetlerimiz" />
-      </div>
       {/* Mobilde standalone ContactSection */}
       <div className="lg:hidden">
         <ContactSection />
       </div>
-      {/* Masaüstünde AiServicesTeaser'ın altında */}
-      <div className="hidden lg:block section-padding">
-        <div className="container-site">
-          <PlusServicesWizard />
-        </div>
+      {/* +Plus Hizmetlerimiz — tek instance (hem desktop hem mobil) */}
+      <div id="hizmetlerimiz">
+        <AiServicesTeaser showCta={false} badge="+Plus Hizmetlerimiz" />
       </div>
-      {/* Mobilde mantık haritasının altında */}
-      <div className="lg:hidden">
-        <AiServicesTeaser showCta={false} />
-      </div>
-      <div className="lg:hidden section-padding">
+      <div className="section-padding">
         <div className="container-site">
           <PlusServicesWizard />
         </div>

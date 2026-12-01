@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 @theme {
-  /* Renk Paleti — sg.com referanslı */
-  --color-accent: #12b347;
+  /* Renk Paleti — sg.com referanslı (WCAG AA uyumlu) */
+  --color-accent: #0b8032;
   --color-accent-light: #3ecf6a;
-  --color-accent-dark: #0e933a;
+  --color-accent-dark: #096b29;
 
   --color-yellow: #f4bd13;
   --color-yellow-light: #fcd84a;
@@ -23,8 +23,8 @@
   /* Metin renkleri */
   --color-ink: #111111;
   --color-ink-secondary: #444444;
-  --color-ink-muted: #666666;
-  --color-ink-subtle: #9ca3af;
+  --color-ink-muted: #595959;
+  --color-ink-subtle: #59606b;
 
   /* Kenarlık */
   --color-border: #eaeaea;
@@ -37,9 +37,9 @@
   --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.08), 0 4px 16px rgba(0, 0, 0, 0.05);
   --shadow-card-hover:
     0 4px 12px rgba(0, 0, 0, 0.12), 0 16px 40px rgba(0, 0, 0, 0.08);
-  --shadow-btn: 0 2px 8px rgba(18, 179, 71, 0.35);
-  --color-orange: #ff6b00;
-  --color-orange-dark: #e56000;
+  --shadow-btn: 0 2px 8px rgba(11, 128, 50, 0.35);
+  --color-orange: #c44600;
+  --color-orange-dark: #a83b00;
 
   /* Animasyonlar */
   --animate-fade-up: fadeUp 0.6s ease-out both;
@@ -130,11 +130,11 @@
 }
 
 .nav-tab:hover {
-  color: #e879a0;
+  color: #c42868;
 }
 
 .nav-tab.active {
-  color: #e879a0;
+  color: #c42868;
 }
 
 .nav-tab-dot {
@@ -146,7 +146,7 @@
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background-color: #e879a0;
+  background-color: #c42868;
   opacity: 0;
   transition: opacity 0.25s;
 }
@@ -221,21 +221,24 @@
       text-align: center;
     }
   }
-  .scrolling-words .word:first-child {
+  .scrolling-words-inner {
+    display: flex;
+    flex-direction: column;
+    will-change: transform;
     animation: scrollWordsTrans 5s infinite cubic-bezier(0.75, 0, 0.25, 1);
   }
 
   @keyframes scrollWordsTrans {
     0%,
     45% {
-      margin-top: -2.8em;
+      transform: translateY(-2.8em);
     }
     50%,
     95% {
-      margin-top: -1.4em;
+      transform: translateY(-1.4em);
     }
     100% {
-      margin-top: 0;
+      transform: translateY(0);
     }
   }
 }

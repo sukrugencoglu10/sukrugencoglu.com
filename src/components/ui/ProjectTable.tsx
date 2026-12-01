@@ -163,7 +163,7 @@ export default function ProjectTable({ initialProjects }: { initialProjects?: Pr
                 </div>
 
                 <div className="hidden md:block">
-                  <span className="inline-block px-3 py-1 rounded-md text-xs font-semibold bg-accent/10 border border-accent/20 text-accent">
+                  <span className="inline-block px-3 py-1 rounded-md text-xs font-semibold bg-accent/10 border border-accent/20 text-[#086327]">
                     {category}
                   </span>
                 </div>

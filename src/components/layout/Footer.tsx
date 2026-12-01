@@ -60,11 +60,11 @@ export default function Footer() {
           </div>
 
           {/* Navigasyon */}
-          <div className="flex flex-col gap-3 items-center md:items-start">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-ink-muted text-center md:text-left">
+          <div className="flex flex-col gap-2 items-center md:items-start">
+            <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted text-center md:text-left">
               {t.footer.nav_title}
-            </h4>
-            <ul className="flex flex-col gap-2 items-center md:items-start">
+            </p>
+            <ul className="flex flex-col gap-0.5 items-center md:items-start">
               {[
                 { label: t.nav.home, href: `/${lang}` },
                 { label: t.nav.work, href: `/${lang}/${getSlug(lang, "work")}` },
@@ -76,7 +76,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-ink-secondary hover:text-accent transition-colors"
+                    className="inline-flex items-center min-h-[36px] px-1 text-sm text-ink-secondary hover:text-accent transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -86,7 +86,7 @@ export default function Footer() {
           </div>
 
           {/* İletişim Bilgileri — sadece masaüstünde */}
-          <div className="hidden md:flex flex-col gap-3">
+          <div className="hidden md:flex flex-col gap-1.5">
             <p className="text-sm text-ink-muted leading-relaxed">{t.contact.subtitle}</p>
             <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted mt-1">{t.contact.or_reach}</p>
             {[
@@ -96,7 +96,7 @@ export default function Footer() {
             ].map((s) => (
               <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer"
                 onClick={"onClick" in s ? s.onClick : undefined}
-                className={`flex items-center gap-2 text-sm text-ink-secondary ${s.hoverClass} transition-colors`}>
+                className={`flex items-center min-h-[36px] gap-2 text-sm text-ink-secondary ${s.hoverClass} transition-colors`}>
                 <span>{s.icon}</span>
                 {s.label}
               </a>
@@ -105,9 +105,9 @@ export default function Footer() {
 
           {/* Sosyal */}
           <div className="flex flex-col items-center gap-3">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-ink-muted text-center">
+            <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted text-center">
               {t.footer.contact_title}
-            </h4>
+            </p>
             <div className="flex gap-3 mt-1">
               {socialLinks.map((s) => (
                 <a
@@ -116,7 +116,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.name}
-                  className={`p-2 rounded-lg text-ink-muted ${s.hoverClass} transition-all duration-200 ${s.name === "LinkedIn" ? "md:hidden" : ""}`}
+                  className={`inline-flex items-center justify-center min-w-[36px] min-h-[36px] p-2 rounded-lg text-ink-muted ${s.hoverClass} transition-all duration-200 ${s.name === "LinkedIn" ? "md:hidden" : ""}`}
                 >
                   {s.icon}
                 </a>

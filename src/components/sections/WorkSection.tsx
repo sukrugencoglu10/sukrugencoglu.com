@@ -5,8 +5,6 @@ import Badge from "@/components/ui/Badge";
 import ProjectTable from "@/components/ui/ProjectTable";
 import type { Project } from "@/lib/projects";
 
-import AdvertisingHierarchyLiveMap from "@/components/ui/AdvertisingHierarchyLiveMap";
-
 export default function WorkSection({ initialProjects }: { initialProjects?: Project[] }) {
   const { t, lang } = useLanguage();
 

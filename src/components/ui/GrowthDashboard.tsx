@@ -163,17 +163,22 @@ export default function GrowthDashboard() {
       </div>
 
       {/* Dots */}
-      <div className="flex justify-center gap-2 mt-3">
+      <div className="flex justify-center gap-1 mt-2">
         {SLIDES.map((sl, i) => (
           <button
             key={i}
             onClick={() => goTo(i)}
-            className="w-2 h-2 rounded-full transition-all duration-300"
-            style={{
-              backgroundColor: i === index ? "#1e6296" : "#1e629630",
-              transform: i === index ? "scale(1.3)" : "scale(1)",
-            }}
-          />
+            aria-label={`${sl.company} sonuçlarını göster`}
+            className="min-w-[36px] min-h-[36px] flex items-center justify-center cursor-pointer"
+          >
+            <span
+              className="w-2 h-2 rounded-full transition-all duration-300 block"
+              style={{
+                backgroundColor: i === index ? "#1e6296" : "#1e629640",
+                transform: i === index ? "scale(1.3)" : "scale(1)",
+              }}
+            />
+          </button>
         ))}
       </div>
     </motion.div>

@@ -1,10 +1,12 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "framer-motion";
-import ServiceModal from "./ServiceModal";
-import GrowthForm from "./GrowthForm";
-import PlusServicesWizard from "./PlusServicesWizard";
+
+const ServiceModal = dynamic(() => import("./ServiceModal"), { ssr: false });
+const GrowthForm = dynamic(() => import("./GrowthForm"), { ssr: false });
+const PlusServicesWizard = dynamic(() => import("./PlusServicesWizard"), { ssr: false });
 
 const CARDS = [
   {
@@ -60,6 +62,7 @@ export default function HeroServiceCards() {
 
   useEffect(() => {
     if (paused) return;
+    if (typeof window !== "undefined" && window.innerWidth < 768) return;
     const delay = DURATIONS[active] ?? 5000;
     const t = setTimeout(advance, delay);
     return () => clearTimeout(t);
@@ -160,12 +163,12 @@ export default function HeroServiceCards() {
                 </span>
 
                 {/* Title */}
-                <h3
+                <p
                   className="text-xl font-extrabold text-ink leading-tight"
                   style={{ whiteSpace: "pre-line" }}
                 >
                   {activeCard.title}
-                </h3>
+                </p>
 
                 {/* Subtitle */}
                 <p className="text-xs text-ink-secondary leading-relaxed -mt-1">
@@ -213,8 +216,8 @@ export default function HeroServiceCards() {
 
         {/* Navigation dots */}
         <div
-          className="absolute flex gap-2 items-center"
-          style={{ bottom: 14, left: "50%", transform: "translateX(-50%)", zIndex: 20, pointerEvents: "auto" }}
+          className="absolute flex gap-1 items-center"
+          style={{ bottom: 6, left: "50%", transform: "translateX(-50%)", zIndex: 20, pointerEvents: "auto" }}
         >
           {Array.from({ length: TOTAL }).map((_, i) => {
             const card = i > 0 ? CARDS[i - 1] : null;
@@ -223,41 +226,47 @@ export default function HeroServiceCards() {
               <button
                 key={i}
                 onClick={() => { setActive(i); setPaused(false); }}
-                style={{
-                  width: isActive ? 20 : 7,
-                  height: 7,
-                  borderRadius: 4,
-                  background: isActive ? (card?.color ?? "#a855f7") : "rgba(0,0,0,0.2)",
-                  border: "none",
-                  padding: 0,
-                  cursor: "pointer",
-                  transition: "all 0.3s ease",
-                }}
+                className="min-w-[36px] min-h-[36px] flex items-center justify-center bg-transparent border-none p-0 cursor-pointer"
                 aria-label={i === 0 ? "Galeri" : CARDS[i - 1].badge}
-              />
+              >
+                <span
+                  style={{
+                    display: "block",
+                    width: isActive ? 20 : 7,
+                    height: 7,
+                    borderRadius: 4,
+                    background: isActive ? (card?.color ?? "#a855f7") : "rgba(0,0,0,0.25)",
+                    transition: "all 0.3s ease",
+                  }}
+                />
+              </button>
             );
           })}
         </div>
       </div>
 
-      {/* Modals */}
-      <ServiceModal
-        isOpen={modal === "ads"}
-        onClose={closeModal}
-        title="Reklam ve Analiz"
-        color="#ff5f00"
-      >
-        <GrowthForm />
-      </ServiceModal>
+      {/* Modals — sadece açıldığında yüklenir */}
+      {modal === "ads" && (
+        <ServiceModal
+          isOpen
+          onClose={closeModal}
+          title="Reklam ve Analiz"
+          color="#ff5f00"
+        >
+          <GrowthForm />
+        </ServiceModal>
+      )}
 
-      <ServiceModal
-        isOpen={modal === "plus"}
-        onClose={closeModal}
-        title="+Plus Hizmetlerimiz"
-        color="#7c3aed"
-      >
-        <PlusServicesWizard />
-      </ServiceModal>
+      {modal === "plus" && (
+        <ServiceModal
+          isOpen
+          onClose={closeModal}
+          title="+Plus Hizmetlerimiz"
+          color="#7c3aed"
+        >
+          <PlusServicesWizard />
+        </ServiceModal>
+      )}
     </>
   );
 }

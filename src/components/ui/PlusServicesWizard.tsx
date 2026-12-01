@@ -122,7 +122,7 @@ export default function PlusServicesWizard({ showContactButton = false }: { show
                 />
                 <span
                   className="text-[10px] uppercase tracking-widest transition-colors"
-                  style={{ color: step === n ? "#ff6b00" : "var(--color-ink-subtle)" }}
+                  style={{ color: step === n ? "#c44600" : "var(--color-ink-subtle)" }}
                 >
                   0{n}
                 </span>
@@ -164,7 +164,7 @@ export default function PlusServicesWizard({ showContactButton = false }: { show
 
                   <button
                     onClick={() => handleSelect(otherLabel)}
-                    className="mt-3 w-full py-3 rounded-xl bg-[#ff6b00] hover:bg-[#e56000] text-white text-sm font-semibold transition-colors border-none cursor-pointer"
+                    className="mt-3 w-full py-3 rounded-xl bg-[#c44600] hover:bg-[#a83b00] text-white text-sm font-semibold transition-colors border-none cursor-pointer"
                   >
                     Ücretsiz Görüşme için Seç ve İlerle →
                   </button>
@@ -193,9 +193,9 @@ export default function PlusServicesWizard({ showContactButton = false }: { show
 
                   <button
                     onClick={() => setStep(3)}
-                    className="w-full py-3.5 rounded-xl bg-[#ff6b00] hover:bg-[#e56000] text-white
+                    className="w-full py-3.5 rounded-xl bg-[#c44600] hover:bg-[#a83b00] text-white
                       font-medium text-sm transition-all
-                      shadow-[0_4px_16px_rgba(255,107,0,0.35)] hover:shadow-[0_4px_20px_rgba(255,107,0,0.45)]"
+                      shadow-[0_4px_16px_rgba(196,70,0,0.35)] hover:shadow-[0_4px_20px_rgba(168,59,0,0.45)]"
                   >
                     {ps.next}
                   </button>
@@ -236,7 +236,7 @@ export default function PlusServicesWizard({ showContactButton = false }: { show
                   {error && <p className="text-red-500 text-xs mb-3">{error}</p>}
 
                   <button onClick={handleSubmit} disabled={isLoading}
-                    className="w-full py-3.5 rounded-xl bg-[#ff6b00] hover:bg-[#e56000] text-white font-medium text-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed shadow-[0_4px_16px_rgba(255,107,0,0.35)] hover:shadow-[0_4px_20px_rgba(255,107,0,0.45)]">
+                    className="w-full py-3.5 rounded-xl bg-[#c44600] hover:bg-[#a83b00] text-white font-medium text-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed shadow-[0_4px_16px_rgba(196,70,0,0.35)] hover:shadow-[0_4px_20px_rgba(168,59,0,0.45)]">
                     {isLoading ? ps.sending : ps.submit}
                   </button>
 
@@ -263,8 +263,8 @@ export default function PlusServicesWizard({ showContactButton = false }: { show
               service_interest: selected,
             })}
             className="flex items-center justify-center gap-2 w-full py-3.5 rounded-xl
-              bg-[#ff6b00] hover:bg-[#e56000] text-white font-medium text-sm transition-all
-              shadow-[0_4px_16px_rgba(255,107,0,0.35)] hover:shadow-[0_4px_20px_rgba(255,107,0,0.45)]"
+              bg-[#c44600] hover:bg-[#a83b00] text-white font-medium text-sm transition-all
+              shadow-[0_4px_16px_rgba(196,70,0,0.35)] hover:shadow-[0_4px_20px_rgba(168,59,0,0.45)]"
           >
             {WA_ICON}
             {ps.whatsapp_cta}

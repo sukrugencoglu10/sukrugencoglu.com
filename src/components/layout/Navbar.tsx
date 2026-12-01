@@ -170,26 +170,26 @@ export default function Navbar() {
           <Link
             href={`/${lang}#mantik-haritasi`}
             style={{
-              backgroundColor: "#ff5f00",
+              backgroundColor: "#c44600",
               color: "white",
-              border: "1px solid #ff5f00",
+              border: "1px solid #c44600",
               padding: "9px 19px", /* padding 1px azaltıldı ki border eklenince boyutu aynı kalsın */
               borderRadius: "4px",
               textDecoration: "none",
               fontWeight: 600,
               fontSize: "0.95rem",
               transition: "all 0.3s ease",
-              boxShadow: "0 0 0 rgba(255, 95, 0, 0)",
+              boxShadow: "0 0 0 rgba(196, 70, 0, 0)",
             }}
             onMouseEnter={(e) => {
               const target = e.currentTarget as HTMLAnchorElement;
-              target.style.backgroundColor = "#ff7a33";
-              target.style.boxShadow = "0 0 15px 5px rgba(255, 95, 0, 0.4)";
+              target.style.backgroundColor = "#a83b00";
+              target.style.boxShadow = "0 0 15px 5px rgba(196, 70, 0, 0.35)";
             }}
             onMouseLeave={(e) => {
               const target = e.currentTarget as HTMLAnchorElement;
-              target.style.backgroundColor = "#ff5f00";
-              target.style.boxShadow = "0 0 0 rgba(255, 95, 0, 0)";
+              target.style.backgroundColor = "#c44600";
+              target.style.boxShadow = "0 0 0 rgba(196, 70, 0, 0)";
             }}
           >
             {t.nav.cta}
@@ -232,8 +232,8 @@ export default function Navbar() {
                   display: "block",
                   padding: "12px 0",
                   color: isActive
-                    ? isTab ? "#e879a0" : "#12b347"
-                    : "#666666",
+                    ? isTab ? "#c42868" : "#0b8032"
+                    : "#595959",
                   textDecoration: "none",
                   fontSize: "0.95rem",
                   fontWeight: 500,
@@ -261,16 +261,16 @@ export default function Navbar() {
             <Link
               href={`/${lang}#mantik-haritasi`}
               onClick={() => setMobileOpen(false)}
-              style={{ display: "block", textAlign: "center", padding: "9px", border: "1px solid #ff5f00", backgroundColor: "#ff5f00", borderRadius: "4px", color: "white", textDecoration: "none", fontWeight: 600, transition: "all 0.3s ease", boxShadow: "0 0 0 rgba(255, 95, 0, 0)" }}
+              style={{ display: "block", textAlign: "center", padding: "9px", border: "1px solid #c44600", backgroundColor: "#c44600", borderRadius: "4px", color: "white", textDecoration: "none", fontWeight: 600, transition: "all 0.3s ease", boxShadow: "0 0 0 rgba(196, 70, 0, 0)" }}
               onMouseEnter={(e) => {
                 const target = e.currentTarget as HTMLAnchorElement;
-                target.style.backgroundColor = "#ff7a33";
-                target.style.boxShadow = "0 0 15px 5px rgba(255, 95, 0, 0.4)";
+                target.style.backgroundColor = "#a83b00";
+                target.style.boxShadow = "0 0 15px 5px rgba(196, 70, 0, 0.35)";
               }}
               onMouseLeave={(e) => {
                 const target = e.currentTarget as HTMLAnchorElement;
-                target.style.backgroundColor = "#ff5f00";
-                target.style.boxShadow = "0 0 0 rgba(255, 95, 0, 0)";
+                target.style.backgroundColor = "#c44600";
+                target.style.boxShadow = "0 0 0 rgba(196, 70, 0, 0)";
               }}
             >
               {t.nav.cta}

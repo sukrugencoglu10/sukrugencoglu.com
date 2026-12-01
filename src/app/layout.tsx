@@ -50,10 +50,10 @@ export default async function RootLayout({
   return (
     <html lang={lang} className={`${inter.variable} ${signature.variable}`}>
       <body className="bg-white text-ink font-sans antialiased">
-        {/* Google Tag Manager — afterInteractive ile yüklenir, LCP'yi bloklamaz */}
+        {/* Google Tag Manager — lazyOnload ile yüklenir, LCP/TBT/Speed Index'i bloklamaz */}
         <Script
           id="gtm-script"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           dangerouslySetInnerHTML={{
             __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],

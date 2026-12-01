@@ -20,7 +20,11 @@ export async function GET() {
       .single()
 
     if (error || !data) return NextResponse.json([])
-    return NextResponse.json(data.items ?? [])
+    return NextResponse.json(data.items ?? [], {
+      headers: {
+        'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600',
+      },
+    })
   } catch {
     return NextResponse.json([])
   }

@@ -27,7 +27,11 @@ export async function GET() {
       return NextResponse.json([])
     }
 
-    return NextResponse.json(data.items)
+    return NextResponse.json(data.items, {
+      headers: {
+        'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600',
+      },
+    })
   } catch (err) {
     return NextResponse.json({ error: err.message }, { status: 500 })
   }

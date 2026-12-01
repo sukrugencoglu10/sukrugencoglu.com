@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import { createPortal } from "react-dom";
+import Image from "next/image";
 
 interface GraphicItem {
   src: string;
@@ -165,16 +166,16 @@ export default function MasonryGallery() {
                 (e.currentTarget as HTMLDivElement).style.zIndex = "";
               }}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src={item.src}
                 alt={item.alt}
-                loading="eager"
+                fill
+                priority
+                quality={80}
+                sizes="(max-width: 768px) 30vw, 22vw"
                 style={{
-                  width: "100%",
-                  height: "100%",
-                  objectFit: item.objectFit ?? "cover",
-                  display: "block",
+                  objectFit: item.objectFit === "none" ? "none" : (item.objectFit ?? "cover"),
+                  padding: item.bordered ? "12px" : undefined,
                   transition: "transform 3s ease",
                 }}
                 onMouseEnter={(e) =>

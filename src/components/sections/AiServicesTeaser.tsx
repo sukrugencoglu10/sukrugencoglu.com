@@ -14,11 +14,11 @@ export default function AiServicesTeaser({ inline = false, showCta = true, badge
 
       {/* Logolar */}
       <div className="flex justify-center items-center gap-4 sm:gap-6 flex-wrap opacity-90">
-        <img src="/Claude_AI_logo.svg" alt="Claude AI" className="h-8 sm:h-10 w-auto object-contain transition-transform hover:scale-110" />
-        <img src="/Google_Gemini_logo_2025.svg" alt="Google Gemini" className="h-8 sm:h-10 w-auto object-contain transition-transform hover:scale-110" />
-        <img src="/antigravity-color.svg" alt="Google Antigravity" className="h-6 sm:h-7 w-auto object-contain transition-transform hover:scale-110" />
-        <img src="/ChatGPT-Logo.svg" alt="ChatGPT" className="h-7 sm:h-9 w-auto object-contain transition-transform hover:scale-110" />
-        <img src="https://upload.wikimedia.org/wikipedia/commons/f/fb/Adobe_Illustrator_CC_icon.svg" alt="Adobe Illustrator" className="h-8 sm:h-10 w-auto object-contain transition-transform hover:scale-110 rounded-lg" />
+        <img src="/Claude_AI_logo.svg" alt="Claude AI" width={186} height={40} loading="lazy" decoding="async" className="h-8 sm:h-10 w-auto object-contain transition-transform hover:scale-110" />
+        <img src="/Google_Gemini_logo_2025.svg" alt="Google Gemini" width={177} height={40} loading="lazy" decoding="async" className="h-8 sm:h-10 w-auto object-contain transition-transform hover:scale-110" />
+        <img src="/antigravity-color.svg" alt="Google Antigravity" width={28} height={28} loading="lazy" decoding="async" className="h-6 sm:h-7 w-auto object-contain transition-transform hover:scale-110" />
+        <img src="/ChatGPT-Logo.svg" alt="ChatGPT" width={36} height={36} loading="lazy" decoding="async" className="h-7 sm:h-9 w-auto object-contain transition-transform hover:scale-110" />
+        <img src="/illustrator.svg" alt="Adobe Illustrator" width={40} height={40} loading="lazy" decoding="async" className="h-8 sm:h-10 w-auto object-contain transition-transform hover:scale-110 rounded-lg" />
       </div>
 
       {/* Başlık */}

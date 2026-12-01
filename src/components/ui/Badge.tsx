@@ -7,11 +7,11 @@ interface BadgeProps {
 }
 
 const colorClasses = {
-  yellow: "bg-yellow/15 text-yellow border border-yellow/30",
-  pink: "bg-accent/10 text-accent border border-accent/20",
+  yellow: "bg-yellow/15 text-[#8a6500] border border-yellow/30",
+  pink: "bg-accent/10 text-[#0a752e] border border-accent/20",
   blue: "bg-blue/10 text-blue border border-blue/20",
   purple: "bg-purple/10 text-purple border border-purple/20",
-  orange: "bg-orange/10 text-orange border border-orange/20",
+  orange: "bg-orange/10 text-[#b84200] border border-orange/20",
 };
 
 export default function Badge({

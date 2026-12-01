@@ -95,7 +95,7 @@ export default function GrowthForm() {
             />
             <span
               className={`text-[10px] uppercase tracking-widest transition-colors ${
-                currentStep === i + 1 ? "text-[#a855f7]" : "text-ink-subtle"
+                currentStep === i + 1 ? "text-[#7e22ce]" : "text-ink-subtle"
               }`}
             >
               0{i + 1}
@@ -141,7 +141,7 @@ export default function GrowthForm() {
               ))}
               <button
                 onClick={() => { setFormData({ ...formData, goal: gf.goals[gf.goals.length - 1] }); nextStep(); }}
-                className="mt-1 w-full py-3 rounded-xl bg-[#a855f7] hover:bg-[#9333ea] text-white text-sm font-semibold transition-colors border-none cursor-pointer"
+                className="mt-1 w-full py-3 rounded-xl bg-[#7e22ce] hover:bg-[#6b21a8] text-white text-sm font-semibold transition-colors border-none cursor-pointer"
               >
                 Ücretsiz Görüşme için Seç ve İlerle →
               </button>
@@ -246,7 +246,7 @@ export default function GrowthForm() {
               <button
                 onClick={handleSubmit}
                 disabled={isLoading}
-                className="w-full py-3.5 rounded-xl bg-[#c084fc] hover:bg-[#a855f7] text-white font-medium text-sm shadow-[0_4px_16px_rgba(192,132,252,0.35)] hover:shadow-[0_4px_20px_rgba(168,85,247,0.45)] transition-all disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                className="w-full py-3.5 rounded-xl bg-[#7e22ce] hover:bg-[#6b21a8] text-white font-medium text-sm shadow-[0_4px_16px_rgba(126,34,206,0.35)] hover:shadow-[0_4px_20px_rgba(107,33,168,0.45)] transition-all disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
                 {isLoading ? (
                   <>

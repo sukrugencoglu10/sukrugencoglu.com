@@ -21,7 +21,7 @@ export default function HeroSection() {
       {/* Sol: Metin */}
       <div className={`${lang === 'en' ? 'w-[65%] lg:w-[55%]' : 'w-[50%] lg:w-[42%]'} z-10 relative flex flex-col items-start text-left shrink-0`}>
         <p
-          className="text-[0.72rem] font-bold text-[#999] tracking-[1.5px] uppercase mb-6 block"
+          className="text-[0.72rem] font-bold text-[#666] tracking-[1.5px] uppercase mb-6 block"
         >
           {t.hero.eyebrow}
         </p>
@@ -32,10 +32,12 @@ export default function HeroSection() {
           <span className={lang === 'tr' ? "md:whitespace-nowrap" : ""}>
             {t.hero.headline_start}{" "}
             {/* Kayan kelimeler sadece görsel; arama motorları ve ekran okuyucular tek kelimeyi okur */}
-            <span className="scrolling-words text-[#f4c724]" aria-hidden="true">
-              <span className="word">{t.hero.word1}</span>
-              <span className="word">{t.hero.word2}</span>
-              <span className="word">{t.hero.word1}</span>
+            <span className="scrolling-words text-[#b38600]" aria-hidden="true">
+              <span className="scrolling-words-inner">
+                <span className="word">{t.hero.word1}</span>
+                <span className="word">{t.hero.word2}</span>
+                <span className="word">{t.hero.word1}</span>
+              </span>
             </span>
             <span className="sr-only">{t.hero.word1}</span>
           </span>
@@ -63,7 +65,7 @@ export default function HeroSection() {
               click_location: "hero_cta",
               click_text: t.hero.cta_primary,
             })}
-            className="bg-[#12b347] text-white py-[13px] px-[26px] rounded-[4px] no-underline font-semibold text-[0.9rem] inline-block transition-all duration-200 hover:bg-[#0e933a] hover:-translate-y-[2px] whitespace-nowrap"
+            className="bg-[#0b8032] text-white py-[13px] px-[26px] rounded-[4px] no-underline font-semibold text-[0.9rem] inline-block transition-all duration-200 hover:bg-[#096b29] hover:-translate-y-[2px] whitespace-nowrap"
           >
             {t.hero.cta_primary}
           </a>
