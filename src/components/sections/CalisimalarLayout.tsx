@@ -10,7 +10,7 @@ const AdvertisingHierarchyLiveMap = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="w-full mt-12 h-[540px] bg-white border border-gray-100 rounded-2xl animate-pulse" />
+      <div className="w-full mt-12 h-[680px] bg-white border border-gray-100 rounded-2xl animate-pulse" />
     ),
   }
 );
@@ -19,7 +19,7 @@ const ReklamKpiLiveMap = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="w-full mt-12 h-[540px] bg-white border border-gray-100 rounded-2xl animate-pulse" />
+      <div className="w-full mt-12 h-[680px] bg-white border border-gray-100 rounded-2xl animate-pulse" />
     ),
   }
 );

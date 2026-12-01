@@ -157,7 +157,7 @@ export default function ReklamKpiLiveMap() {
   const selectedTerm = selectedId ? termMap[selectedId] : null;
 
   if (loading) return (
-    <div style={{ height: 400, display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#fafafa', borderRadius: 16 }}>
+    <div className="w-full mt-12 h-[680px] flex items-center justify-center bg-[#fafafa] border border-gray-100 rounded-2xl">
       <div className="animate-pulse text-gray-600">Harita yükleniyor...</div>
     </div>
   );
@@ -216,7 +216,7 @@ export default function ReklamKpiLiveMap() {
             onMouseUp={handleMouseUp}
             onMouseLeave={handleMouseUp}
             className={`w-full overflow-auto p-3 sm:p-6 md:p-12 transition-all ${isPanning ? 'cursor-grabbing select-none' : 'cursor-grab'}`}
-            style={{ overflow: 'auto' }}
+            style={{ overflow: 'auto', height: 520 }}
           >
             <div style={{ width: canvasDim.w * zoom, height: canvasDim.h * zoom, flexShrink: 0, margin: '0 auto' }}>
             <div style={{
@@ -317,7 +317,6 @@ export default function ReklamKpiLiveMap() {
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"><line x1="5" y1="12" x2="19" y2="12" /></svg>
               </button>
               <button onClick={(e) => { e.stopPropagation(); setZoom(1); }}
-                aria-label="KPI haritası boyutunu sıfırla"
                 title="Orijinal Boyut"
                 className="w-12 h-12 flex items-center justify-center text-accent text-[11px] font-bold hover:bg-gray-50 transition-colors bg-gray-50/50">
                 RESET

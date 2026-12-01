@@ -50,8 +50,7 @@ export default function BlogListClient({
     setAnimKey((k) => k + 1);
   };
 
-  const origin =
-    typeof window !== "undefined" ? window.location.origin : "https://www.sukrugencoglu.com";
+  const origin = "https://www.sukrugencoglu.com";
 
   return (
     <div style={{ maxWidth: 1100, margin: "0 auto", padding: "3rem 1.25rem", fontFamily: "inherit" }}>
@@ -161,7 +160,7 @@ export default function BlogListClient({
               try {
                 return new Date(post.publishedAt).toLocaleDateString(
                   lang === "tr" ? "tr-TR" : "en-US",
-                  { year: "numeric", month: "long", day: "numeric" }
+                  { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }
                 );
               } catch {
                 return post.publishedAt;
@@ -205,9 +204,9 @@ export default function BlogListClient({
                       src={post.coverImage}
                       alt={title || ""}
                       fill
-                      priority={idx < 2}
-                      quality={75}
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 350px"
+                      priority={idx === 0}
+                      quality={70}
+                      sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 350px"
                       style={{ objectFit: "cover" }}
                     />
                   </div>

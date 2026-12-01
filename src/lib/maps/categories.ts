@@ -7,7 +7,7 @@ export type MapCategory =
 
 export const CAT_COLORS: Record<string, { bg: string; border: string; stripe: string }> = {
   web:      { bg: '#E3F2FD', border: '#1565C066', stripe: '#1565C0' },
-  seo:      { bg: '#FFF8E1', border: '#F57F1766', stripe: '#F57F17' },
+  seo:      { bg: '#FFF8E1', border: '#B4530966', stripe: '#B45309' },
   ads:      { bg: '#E8F5E9', border: '#1B5E2066', stripe: '#1B5E20' },
   sosyal:   { bg: '#F3E5F5', border: '#6A1B9A66', stripe: '#6A1B9A' },
   kirmizi:  { bg: '#FFEBEE', border: '#C6282866', stripe: '#C62828' },

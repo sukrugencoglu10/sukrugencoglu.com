@@ -127,7 +127,7 @@ export default function AdvertisingHierarchyLiveMap() {
   ]) : null;
 
   if (loading) return (
-    <div style={{ height: 400, display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#fafafa', borderRadius: 16 }}>
+    <div className="w-full mt-12 h-[680px] flex items-center justify-center bg-[#fafafa] border border-gray-100 rounded-2xl">
       <div className="animate-pulse text-gray-600">Harita yükleniyor...</div>
     </div>
   );
@@ -192,7 +192,7 @@ export default function AdvertisingHierarchyLiveMap() {
             onMouseUp={handleMouseUp}
             onMouseLeave={handleMouseUp}
             className={`w-full overflow-auto p-3 sm:p-6 md:p-12 transition-all ${isPanning ? 'cursor-grabbing select-none' : 'cursor-grab'}`}
-            style={{ overflow: 'auto' }}
+            style={{ overflow: 'auto', height: 520 }}
           >
             {/* Zoomable Canvas */}
             <div style={{ width: canvasDim.w * zoom, height: canvasDim.h * zoom, flexShrink: 0, margin: '0 auto' }}>
