@@ -23,14 +23,16 @@ const ChevronDown = ({ className }: { className?: string }) => (
   </svg>
 );
 
-export default function ProjectTable() {
+export default function ProjectTable({ initialProjects }: { initialProjects?: Project[] }) {
   const { lang } = useLanguage();
-  const [projects, setProjects] = useState<Project[]>([]);
-  const [loading, setLoading] = useState(true);
+  const hasInitial = !!initialProjects && initialProjects.length > 0;
+  const [projects, setProjects] = useState<Project[]>(initialProjects ?? []);
+  const [loading, setLoading] = useState(!hasInitial);
   const [openId, setOpenId] = useState<string | null>(null);
   const [lightbox, setLightbox] = useState<string | null>(null);
 
   useEffect(() => {
+    if (hasInitial) return;
     fetch("/api/vaka-calismalari")
       .then((r) => r.json())
       .then((data) => {
@@ -38,7 +40,7 @@ export default function ProjectTable() {
       })
       .catch(() => {})
       .finally(() => setLoading(false));
-  }, []);
+  }, [hasInitial]);
 
   const toggle = (project: Project) => {
     const isOpening = openId !== project.id;

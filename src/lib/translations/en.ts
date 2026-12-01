@@ -161,7 +161,7 @@ export const en = {
     tagline: "Building the web, one project at a time.",
     nav_title: "Navigation",
     contact_title: "Social Media",
-    copyright: "© 2025 Şükrü Gençoğlu. All rights reserved.",
+    copyright: "© {year} Şükrü Gençoğlu. All rights reserved.",
   },
   mantikhHaritasi: {
     badge: "Ad Strategy",

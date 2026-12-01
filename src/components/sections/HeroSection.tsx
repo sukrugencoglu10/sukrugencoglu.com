@@ -31,11 +31,13 @@ export default function HeroSection() {
         >
           <span className={lang === 'tr' ? "md:whitespace-nowrap" : ""}>
             {t.hero.headline_start}{" "}
-            <span className="scrolling-words text-[#f4c724]">
+            {/* Kayan kelimeler sadece görsel; arama motorları ve ekran okuyucular tek kelimeyi okur */}
+            <span className="scrolling-words text-[#f4c724]" aria-hidden="true">
               <span className="word">{t.hero.word1}</span>
               <span className="word">{t.hero.word2}</span>
               <span className="word">{t.hero.word1}</span>
             </span>
+            <span className="sr-only">{t.hero.word1}</span>
           </span>
           {lang === 'tr' ? (
             <>
