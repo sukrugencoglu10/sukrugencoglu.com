@@ -50,16 +50,12 @@ export default async function RootLayout({
   return (
     <html lang={lang} className={`${inter.variable} ${signature.variable}`}>
       <body className="bg-white text-ink font-sans antialiased">
-        {/* Google Tag Manager — lazyOnload ile yüklenir, LCP/TBT/Speed Index'i bloklamaz */}
+        {/* Google Tag Manager — ilk kullanıcı etkileşiminde veya 5.5sn sonra yüklenir; dataLayer en başta hazırdır */}
         <Script
           id="gtm-script"
-          strategy="lazyOnload"
+          strategy="afterInteractive"
           dangerouslySetInnerHTML={{
-            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-KB82ZWW7');`,
+            __html: `(function(w,d){w.dataLayer=w.dataLayer||[];var loaded=false;function loadGTM(){if(loaded)return;loaded=true;['pointerdown','keydown','scroll','touchstart','mousemove'].forEach(function(e){w.removeEventListener(e,loadGTM);});w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName('script')[0],j=d.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id=GTM-KB82ZWW7';f.parentNode.insertBefore(j,f);}['pointerdown','keydown','scroll','touchstart','mousemove'].forEach(function(e){w.addEventListener(e,loadGTM,{once:true,passive:true});});setTimeout(loadGTM,5500);})(window,document);`,
           }}
         />
         <noscript>
