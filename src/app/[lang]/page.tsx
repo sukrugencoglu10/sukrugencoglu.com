@@ -9,6 +9,7 @@ import PlusServicesWizard from "@/components/ui/PlusServicesWizard";
 import PaketlerStrip from "@/components/sections/PaketlerStrip";
 import MobileContactBar from "@/components/sections/MobileContactBar";
 import { getProjects } from "@/lib/projects-server";
+import { getFeaturedPaketler } from "@/lib/paketler-server";
 
 const baseUrl = "https://www.sukrugencoglu.com";
 
@@ -47,7 +48,10 @@ export async function generateMetadata({
 }
 
 export default async function HomePage() {
-  const projects = await getProjects();
+  const [projects, featuredPaketler] = await Promise.all([
+    getProjects(),
+    getFeaturedPaketler(),
+  ]);
   return (
     <>
       <HeroSection />
@@ -70,7 +74,7 @@ export default async function HomePage() {
         </div>
       </div>
       {/* Hazır Paketler vitrini — hem desktop hem mobil */}
-      <PaketlerStrip />
+      <PaketlerStrip initialPaketler={featuredPaketler} />
       <MobileContactBar />
     </>
   );

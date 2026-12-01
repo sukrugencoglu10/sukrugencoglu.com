@@ -49,7 +49,7 @@ const CARDS = [
 
 // 0 = gallery, 1 = ads card, 2 = plus card
 const TOTAL = CARDS.length + 1;
-const DURATIONS = [4500, 5000, 5000];
+const DURATIONS = [8000, 5000, 5000];
 
 export default function HeroServiceCards() {
   const [active, setActive] = useState(0);

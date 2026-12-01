@@ -6,12 +6,13 @@ import { useLanguage } from "@/context/LanguageContext";
 import Badge from "@/components/ui/Badge";
 import PaketCard, { type Paket } from "@/components/ui/PaketCard";
 
-export default function PaketlerStrip() {
+export default function PaketlerStrip({ initialPaketler }: { initialPaketler?: Paket[] }) {
   const { lang } = useLanguage();
-  const [paketler, setPaketler] = useState<Paket[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [paketler, setPaketler] = useState<Paket[]>(initialPaketler ?? []);
+  const [loading, setLoading] = useState(!initialPaketler);
 
   useEffect(() => {
+    if (initialPaketler) return;
     fetch("/api/paketler")
       .then((r) => r.json())
       .then((d) => {
@@ -25,7 +26,7 @@ export default function PaketlerStrip() {
       })
       .catch(() => {})
       .finally(() => setLoading(false));
-  }, []);
+  }, [initialPaketler]);
 
   if (loading) return null;
   if (paketler.length === 0) return null;
