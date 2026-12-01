@@ -127,7 +127,7 @@ export default function Footer() {
 
         {/* Alt çizgi */}
         <div className="mt-8 pt-6 border-t border-border text-center">
-          <p className="text-xs text-ink-subtle">{t.footer.copyright}</p>
+          <p className="text-xs text-ink-subtle">{t.footer.copyright.replace("{year}", String(new Date().getFullYear()))}</p>
         </div>
       </div>
     </footer>

@@ -30,8 +30,9 @@ export default async function MarqueeText() {
     // Tablo henüz yoksa veya bağlantı hatası → fallback metin göster
   }
 
-  const segment = (
-    <span className="inline-flex items-center whitespace-nowrap">
+  // Kayan bant için metin 4 kez tekrarlanır; kopyalar arama motorlarından ve ekran okuyuculardan gizlenir
+  const segment = (copy = false) => (
+    <span className="inline-flex items-center whitespace-nowrap" aria-hidden={copy || undefined}>
       <span className="mx-8 text-[#b5125a] opacity-40 select-none">{"// >"}</span>
       {activeText}
     </span>
@@ -56,10 +57,10 @@ export default async function MarqueeText() {
       {/* Kayan metin */}
       <div className="overflow-hidden">
         <div className="marquee-track">
-          {segment}
-          {segment}
-          {segment}
-          {segment}
+          {segment()}
+          {segment(true)}
+          {segment(true)}
+          {segment(true)}
         </div>
       </div>
     </div>

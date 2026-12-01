@@ -8,6 +8,7 @@ import AiServicesTeaser from "@/components/sections/AiServicesTeaser";
 import PlusServicesWizard from "@/components/ui/PlusServicesWizard";
 import PaketlerStrip from "@/components/sections/PaketlerStrip";
 import MobileContactBar from "@/components/sections/MobileContactBar";
+import { getProjects } from "@/lib/projects-server";
 
 const baseUrl = "https://www.sukrugencoglu.com";
 
@@ -45,14 +46,15 @@ export async function generateMetadata({
   };
 }
 
-export default function HomePage() {
+export default async function HomePage() {
+  const projects = await getProjects();
   return (
     <>
       <HeroSection />
       <div className="relative z-10 mt-0 md:-mt-[80px]">
         <MarqueeText />
       </div>
-      <WorkSection />
+      <WorkSection initialProjects={projects} />
       <MantikhHaritasiSection belowDashboard={<ContactSection noWrapper />} />
       {/* Masaüstünde mantık haritasının altında */}
       <div id="hizmetlerimiz" className="hidden lg:block">

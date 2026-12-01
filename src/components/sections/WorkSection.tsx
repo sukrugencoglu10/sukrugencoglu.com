@@ -3,10 +3,11 @@
 import { useLanguage } from "@/context/LanguageContext";
 import Badge from "@/components/ui/Badge";
 import ProjectTable from "@/components/ui/ProjectTable";
+import type { Project } from "@/lib/projects";
 
 import AdvertisingHierarchyLiveMap from "@/components/ui/AdvertisingHierarchyLiveMap";
 
-export default function WorkSection() {
+export default function WorkSection({ initialProjects }: { initialProjects?: Project[] }) {
   const { t, lang } = useLanguage();
 
   return (
@@ -24,7 +25,7 @@ export default function WorkSection() {
 
         {/* Proje tablosu (eski sitedeki gibi genişleyebilir tablo yapısı) */}
         <div className="w-full max-w-5xl mx-auto">
-          <ProjectTable />
+          <ProjectTable initialProjects={initialProjects} />
         </div>
       </div>
     </section>

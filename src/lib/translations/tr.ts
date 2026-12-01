@@ -163,7 +163,7 @@ export const tr: Translations = {
     tagline: "Web'i, bir proje bir proje inşa ediyorum.",
     nav_title: "Navigasyon",
     contact_title: "Sosyal Medya",
-    copyright: "© 2025 Şükrü Gençoğlu. Tüm hakları saklıdır.",
+    copyright: "© {year} Şükrü Gençoğlu. Tüm hakları saklıdır.",
   },
   mantikhHaritasi: {
     badge: "Reklam Stratejisi",
