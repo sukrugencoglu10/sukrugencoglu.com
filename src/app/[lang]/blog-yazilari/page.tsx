@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import ContactSection from "@/components/sections/ContactSection";
 import PlusServicesWizard from "@/components/ui/PlusServicesWizard";
-import BlogListePage from "@/app/[lang]/blog/page";
+import BlogListClient from "@/components/blog/BlogListClient";
+import { getPublishedBlogPosts } from "@/lib/blog";
 
 const baseUrl = "https://www.sukrugencoglu.com";
 
@@ -25,9 +26,10 @@ export const metadata: Metadata = {
 
 export default async function BlogYazilariPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
+  const posts = await getPublishedBlogPosts();
   return (
     <>
-      <BlogListePage />
+      <BlogListClient initialPosts={posts} lang={lang} />
       <ContactSection
         pinnedAnons={
           <div className="flex flex-col gap-6">

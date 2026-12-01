@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 
 export type PaketPricing = {
   amount?: number;
@@ -53,16 +54,19 @@ export default function PaketCard({
   lang = "tr",
   variant = "list",
   basePath = "paketler",
+  priority = false,
 }: {
   paket: Paket;
   lang?: string;
   variant?: "list" | "strip";
   basePath?: string;
+  priority?: boolean;
 }) {
   const accent = CAT_COLORS[paket.category || "genel"] || CAT_COLORS.genel;
   const setup = formatPrice(paket.pricing?.setup);
   const monthly = formatPrice(paket.pricing?.monthly);
   const href = `/${lang}/${basePath}/${paket.slug}`;
+  const Heading = variant === "list" ? "h2" : "h3";
 
   return (
     <Link
@@ -71,10 +75,17 @@ export default function PaketCard({
       style={{ minHeight: variant === "strip" ? 360 : 420 }}
     >
       {paket.cover ? (
-        <div
-          className="w-full h-40 bg-cover bg-center"
-          style={{ backgroundImage: `url(${paket.cover})` }}
-        />
+        <div className="relative w-full h-40 bg-surface-secondary overflow-hidden">
+          <Image
+            src={paket.cover}
+            alt={paket.title}
+            fill
+            priority={priority}
+            quality={75}
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="object-cover"
+          />
+        </div>
       ) : (
         <div
           className="w-full h-40 flex items-center justify-center"
@@ -94,9 +105,9 @@ export default function PaketCard({
           </span>
         )}
 
-        <h3 className="text-lg sm:text-xl font-extrabold text-ink leading-snug">
+        <Heading className="text-lg sm:text-xl font-extrabold text-ink leading-snug">
           {paket.title}
-        </h3>
+        </Heading>
 
         {paket.tagline && (
           <p className="text-sm text-ink-secondary leading-relaxed line-clamp-3">

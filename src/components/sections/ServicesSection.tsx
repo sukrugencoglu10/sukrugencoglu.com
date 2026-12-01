@@ -48,11 +48,11 @@ export default function ServicesSection() {
           <Badge color="orange">{t.services.badge}</Badge>
 
           <div className="flex justify-center items-center gap-6 sm:gap-10 mt-8 mb-6 flex-wrap opacity-90">
-            <img src="/Claude_AI_logo.svg" alt="Claude AI" className="h-10 sm:h-12 w-auto object-contain transition-transform hover:scale-110" />
-            <img src="/Google_Gemini_logo_2025.svg" alt="Google Gemini" className="h-10 sm:h-12 w-auto object-contain transition-transform hover:scale-110" />
-            <img src="/antigravity-color.svg" alt="Google Antigravity" className="h-7 sm:h-8 w-auto object-contain transition-transform hover:scale-110" />
-            <img src="/ChatGPT-Logo.svg" alt="ChatGPT" className="h-9 sm:h-10 w-auto object-contain transition-transform hover:scale-110" />
-            <img src="https://upload.wikimedia.org/wikipedia/commons/f/fb/Adobe_Illustrator_CC_icon.svg" alt="Adobe Illustrator" className="h-10 sm:h-12 w-auto object-contain transition-transform hover:scale-110 rounded-lg" />
+            <img src="/Claude_AI_logo.svg" alt="Claude AI" width={224} height={48} loading="lazy" decoding="async" className="h-10 sm:h-12 w-auto object-contain transition-transform hover:scale-110" />
+            <img src="/Google_Gemini_logo_2025.svg" alt="Google Gemini" width={213} height={48} loading="lazy" decoding="async" className="h-10 sm:h-12 w-auto object-contain transition-transform hover:scale-110" />
+            <img src="/antigravity-color.svg" alt="Google Antigravity" width={32} height={32} loading="lazy" decoding="async" className="h-7 sm:h-8 w-auto object-contain transition-transform hover:scale-110" />
+            <img src="/ChatGPT-Logo.svg" alt="ChatGPT" width={40} height={40} loading="lazy" decoding="async" className="h-9 sm:h-10 w-auto object-contain transition-transform hover:scale-110" />
+            <img src="/illustrator.svg" alt="Adobe Illustrator" width={48} height={48} loading="lazy" decoding="async" className="h-10 sm:h-12 w-auto object-contain transition-transform hover:scale-110 rounded-lg" />
           </div>
 
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink tracking-tight">
@@ -122,7 +122,7 @@ export default function ServicesSection() {
                   {ICONS[active]}
                 </div>
                 <div
-                  style={{ color: "#bbb" }}
+                  style={{ color: "#595959" }}
                   className="text-xs font-bold tracking-widest mb-2 uppercase"
                 >
                   {String(active + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
@@ -160,19 +160,23 @@ export default function ServicesSection() {
               </div>
 
               {/* Progress dots */}
-              <div className="flex gap-2 mt-8">
+              <div className="flex gap-1 mt-6">
                 {items.map((_, i) => (
                   <button
                     key={i}
-                    onClick={() => goTo(i)}
-                    style={{
-                      width: i === active ? 24 : 8,
-                      background: i === active ? color : "#e0e0e0",
-                      transition: "all 0.25s",
-                    }}
-                    className="h-2 rounded-full cursor-pointer border-none p-0"
+                    onClick={(e) => { e.stopPropagation(); goTo(i); }}
+                    className="min-w-[36px] min-h-[36px] flex items-center justify-center cursor-pointer border-none bg-transparent p-0"
                     aria-label={`Hizmet ${i + 1}`}
-                  />
+                  >
+                    <span
+                      style={{
+                        width: i === active ? 24 : 8,
+                        background: i === active ? color : "#d4d4d4",
+                        transition: "all 0.25s",
+                      }}
+                      className="h-2 rounded-full block"
+                    />
+                  </button>
                 ))}
               </div>
             </div>
@@ -200,7 +204,7 @@ export default function ServicesSection() {
               >
                 {ICONS[active]}
               </div>
-              <div style={{ color: "#bbb" }} className="text-xs font-bold tracking-widest mb-1 uppercase">
+              <div style={{ color: "#595959" }} className="text-xs font-bold tracking-widest mb-1 uppercase">
                 {String(active + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
               </div>
               <h2 className="text-xl font-extrabold text-ink mb-3 leading-snug">
@@ -237,19 +241,23 @@ export default function ServicesSection() {
 
             {/* Mobile nav */}
             <div className="flex items-center justify-between mt-5 px-1">
-              <div className="flex gap-2">
+              <div className="flex gap-0.5">
                 {items.map((_, i) => (
                   <button
                     key={i}
                     onClick={() => goTo(i)}
-                    style={{
-                      width: i === active ? 20 : 7,
-                      background: i === active ? color : "#e0e0e0",
-                      transition: "all 0.25s",
-                    }}
-                    className="h-2 rounded-full cursor-pointer border-none p-0"
+                    className="min-w-[36px] min-h-[36px] flex items-center justify-center cursor-pointer border-none bg-transparent p-0"
                     aria-label={`Hizmet ${i + 1}`}
-                  />
+                  >
+                    <span
+                      style={{
+                        width: i === active ? 20 : 7,
+                        background: i === active ? color : "#d4d4d4",
+                        transition: "all 0.25s",
+                      }}
+                      className="h-2 rounded-full block"
+                    />
+                  </button>
                 ))}
               </div>
               <div className="flex gap-2">

@@ -128,7 +128,7 @@ export default function AdvertisingHierarchyLiveMap() {
 
   if (loading) return (
     <div style={{ height: 400, display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#fafafa', borderRadius: 16 }}>
-      <div className="animate-pulse text-gray-400">Harita yükleniyor...</div>
+      <div className="animate-pulse text-gray-600">Harita yükleniyor...</div>
     </div>
   );
 
@@ -157,13 +157,13 @@ export default function AdvertisingHierarchyLiveMap() {
           </h2>
           <p className="text-sm text-gray-500 mt-1">Stüdyo'da hazırlanan güncel reklam stratejisi ve web hiyerarşisi</p>
           <div className="flex flex-wrap gap-3 mt-3">
-             <p className="text-xs text-gray-400 font-medium uppercase tracking-wider flex items-center gap-1">
+             <p className="text-xs text-gray-600 font-medium uppercase tracking-wider flex items-center gap-1">
                <span className="bg-gray-200 px-1 rounded text-gray-600">Sürükle</span> Haritayı Kaydır
              </p>
-             <p className="text-xs text-gray-400 font-medium uppercase tracking-wider flex items-center gap-1">
+             <p className="text-xs text-gray-600 font-medium uppercase tracking-wider flex items-center gap-1">
                <span className="bg-gray-200 px-1 rounded text-gray-600">CTRL + Kaydır</span> Yakınlaş
              </p>
-             <p className="text-xs text-gray-400 font-medium uppercase tracking-wider flex items-center gap-1">
+             <p className="text-xs text-gray-600 font-medium uppercase tracking-wider flex items-center gap-1">
                <span className="bg-gray-200 px-1 rounded text-gray-600">Tıkla</span> Detay Gör
              </p>
           </div>
@@ -175,7 +175,7 @@ export default function AdvertisingHierarchyLiveMap() {
               {label}
             </div>
           ))}
-          <div className="w-full sm:w-auto sm:ml-4 sm:pl-4 sm:border-l border-gray-200 flex items-center gap-1 font-mono text-[11px] text-gray-400">
+          <div className="w-full sm:w-auto sm:ml-4 sm:pl-4 sm:border-l border-gray-200 flex items-center gap-1 font-mono text-[11px] text-gray-600">
              <span>%{Math.round(zoom * 100)}</span>
           </div>
         </div>
@@ -291,6 +291,7 @@ export default function AdvertisingHierarchyLiveMap() {
                   onClick={(e) => { e.stopPropagation(); handleZoomIn(); }}
                   className="w-12 h-12 flex items-center justify-center text-gray-700 hover:bg-gray-50 border-b border-gray-100 transition-colors"
                   title="Yakınlaştır (+)"
+                  aria-label="Haritayı yakınlaştır"
                 >
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                 </button>
@@ -298,6 +299,7 @@ export default function AdvertisingHierarchyLiveMap() {
                   onClick={(e) => { e.stopPropagation(); handleZoomOut(); }}
                   className="w-12 h-12 flex items-center justify-center text-gray-700 hover:bg-gray-50 border-b border-gray-100 transition-colors"
                   title="Uzaklaştır (-)"
+                  aria-label="Haritayı uzaklaştır"
                 >
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                 </button>
@@ -333,7 +335,7 @@ export default function AdvertisingHierarchyLiveMap() {
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-2">
                   <div style={{ width: 10, height: 10, borderRadius: 3, background: getCatColors(selectedTerm.cat).stripe }} />
-                  <span className="text-[10px] font-bold tracking-wider text-gray-400 uppercase">
+                  <span className="text-[10px] font-bold tracking-wider text-gray-600 uppercase">
                     {RH_CAT_LABELS[selectedTerm.cat] || 'Kategori'}
                   </span>
                 </div>
@@ -341,7 +343,7 @@ export default function AdvertisingHierarchyLiveMap() {
                 <p className="text-sm font-medium text-gray-500 mt-1">{selectedTerm.sub}</p>
                 <div className="h-px bg-gray-100 my-3" />
                 <div className="text-sm text-gray-600 leading-relaxed font-normal italic" style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
-                  {selectedTerm.desc || <span className="text-gray-400 not-italic">Açıklama yakında eklenecektir.</span>}
+                  {selectedTerm.desc || <span className="text-gray-600 not-italic">Açıklama yakında eklenecektir.</span>}
                 </div>
               </div>
               <button

@@ -158,7 +158,7 @@ export default function ReklamKpiLiveMap() {
 
   if (loading) return (
     <div style={{ height: 400, display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#fafafa', borderRadius: 16 }}>
-      <div className="animate-pulse text-gray-400">Harita yükleniyor...</div>
+      <div className="animate-pulse text-gray-600">Harita yükleniyor...</div>
     </div>
   );
 
@@ -183,13 +183,13 @@ export default function ReklamKpiLiveMap() {
           </h2>
           <p className="text-sm text-gray-500 mt-1">Dijital reklamcılık kısaltmaları ve funnel içindeki hiyerarşik ilişkiler</p>
           <div className="flex flex-wrap gap-3 mt-3">
-            <p className="text-xs text-gray-400 font-medium uppercase tracking-wider flex items-center gap-1">
+            <p className="text-xs text-gray-600 font-medium uppercase tracking-wider flex items-center gap-1">
               <span className="bg-gray-200 px-1 rounded text-gray-600">Sürükle</span> Haritayı Kaydır
             </p>
-            <p className="text-xs text-gray-400 font-medium uppercase tracking-wider flex items-center gap-1">
+            <p className="text-xs text-gray-600 font-medium uppercase tracking-wider flex items-center gap-1">
               <span className="bg-gray-200 px-1 rounded text-gray-600">CTRL + Kaydır</span> Yakınlaş
             </p>
-            <p className="text-xs text-gray-400 font-medium uppercase tracking-wider flex items-center gap-1">
+            <p className="text-xs text-gray-600 font-medium uppercase tracking-wider flex items-center gap-1">
               <span className="bg-gray-200 px-1 rounded text-gray-600">Tıkla</span> Detay Gör
             </p>
           </div>
@@ -201,7 +201,7 @@ export default function ReklamKpiLiveMap() {
               {label}
             </div>
           ))}
-          <div className="w-full sm:w-auto sm:ml-3 sm:pl-3 sm:border-l border-gray-200 font-mono text-[11px] text-gray-400">
+          <div className="w-full sm:w-auto sm:ml-3 sm:pl-3 sm:border-l border-gray-200 font-mono text-[11px] text-gray-600">
             %{Math.round(zoom * 100)}
           </div>
         </div>
@@ -305,14 +305,20 @@ export default function ReklamKpiLiveMap() {
           <div className="absolute bottom-6 right-6 flex flex-col gap-2 z-50">
             <div className="flex flex-col bg-white border border-gray-200 rounded-lg shadow-2xl overflow-hidden">
               <button onClick={(e) => { e.stopPropagation(); setZoom(p => Math.min(p + 0.1, 3)); }}
+                aria-label="KPI haritasını yakınlaştır"
+                title="Yakınlaştır (+)"
                 className="w-12 h-12 flex items-center justify-center text-gray-700 hover:bg-gray-50 border-b border-gray-100 transition-colors">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
               </button>
               <button onClick={(e) => { e.stopPropagation(); setZoom(p => Math.max(p - 0.1, 0.2)); }}
+                aria-label="KPI haritasını uzaklaştır"
+                title="Uzaklaştır (-)"
                 className="w-12 h-12 flex items-center justify-center text-gray-700 hover:bg-gray-50 border-b border-gray-100 transition-colors">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"><line x1="5" y1="12" x2="19" y2="12" /></svg>
               </button>
               <button onClick={(e) => { e.stopPropagation(); setZoom(1); }}
+                aria-label="KPI haritası boyutunu sıfırla"
+                title="Orijinal Boyut"
                 className="w-12 h-12 flex items-center justify-center text-accent text-[11px] font-bold hover:bg-gray-50 transition-colors bg-gray-50/50">
                 RESET
               </button>
@@ -338,16 +344,16 @@ export default function ReklamKpiLiveMap() {
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-2">
                   <div style={{ width: 10, height: 10, borderRadius: 3, background: getColors(selectedTerm.cat).stripe }} />
-                  <span className="text-[10px] font-bold tracking-wider text-gray-400 uppercase">
+                  <span className="text-[10px] font-bold tracking-wider text-gray-600 uppercase">
                     {CAT_LABELS[selectedTerm.cat] || selectedTerm.cat}
                   </span>
                 </div>
                 <h4 className="text-xl font-extrabold text-gray-900 leading-tight">{selectedTerm.abbr}</h4>
                 <p className="text-sm font-medium text-gray-500 mt-1">{selectedTerm.tr}</p>
-                <p className="text-xs text-gray-400 mt-0.5">{selectedTerm.en}</p>
+                <p className="text-xs text-gray-600 mt-0.5">{selectedTerm.en}</p>
                 <div className="h-px bg-gray-100 my-3" />
                 <div className="text-sm text-gray-600 leading-relaxed font-normal italic" style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
-                  {selectedTerm.desc || <span className="text-gray-400 not-italic">Açıklama yakında eklenecektir.</span>}
+                  {selectedTerm.desc || <span className="text-gray-600 not-italic">Açıklama yakında eklenecektir.</span>}
                 </div>
               </div>
               <button onClick={() => setSelectedId(null)}

@@ -5,8 +5,24 @@ import { useLanguage } from "@/context/LanguageContext";
 import { useRouter } from "next/navigation";
 import dynamic from "next/dynamic";
 
-const AdvertisingHierarchyLiveMap = dynamic(() => import("@/components/ui/AdvertisingHierarchyLiveMap"), { ssr: false });
-const ReklamKpiLiveMap = dynamic(() => import("@/components/ui/ReklamKpiLiveMap"), { ssr: false });
+const AdvertisingHierarchyLiveMap = dynamic(
+  () => import("@/components/ui/AdvertisingHierarchyLiveMap"),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="w-full mt-12 h-[540px] bg-white border border-gray-100 rounded-2xl animate-pulse" />
+    ),
+  }
+);
+const ReklamKpiLiveMap = dynamic(
+  () => import("@/components/ui/ReklamKpiLiveMap"),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="w-full mt-12 h-[540px] bg-white border border-gray-100 rounded-2xl animate-pulse" />
+    ),
+  }
+);
 
 /* ─── helpers ────────────────────────────────────────────────── */
 function renderWithLinks(text: string) {
@@ -385,7 +401,7 @@ export default function CalisimalarLayout() {
               margin: "0 0 10px", lineHeight: 1.2 }}>
               Canlı Reklam & Web Hiyerarşisi
             </h1>
-            <p style={{ fontSize: 14, color: "#888", maxWidth: 520, margin: "0 auto", lineHeight: 1.7 }}>
+            <p style={{ fontSize: 14, color: "#555", maxWidth: 520, margin: "0 auto", lineHeight: 1.7 }}>
               Aşağıdaki harita, Şükrü Gençoğlu tarafından Stüdyo üzerinde oluşturulan
               ve gerçek zamanlı olarak güncellenen dijital büyüme stratejisini göstermektedir.
             </p>
