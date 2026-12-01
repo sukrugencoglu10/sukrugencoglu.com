@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js'
 import { NextResponse } from 'next/server'
+import { isStudyoRequest, studyoUnauthorized } from '@/lib/studyo-session'
 
 // Mail gönderim aracı — sektör grupları ve kişiler (blog_yazilari ile aynı tek-satır JSON kalıbı)
 function getClient() {
@@ -9,7 +10,8 @@ function getClient() {
   )
 }
 
-export async function GET() {
+export async function GET(request) {
+  if (!isStudyoRequest(request)) return studyoUnauthorized()
   try {
     const supabase = getClient()
     const { data, error } = await supabase
@@ -34,6 +36,7 @@ export async function GET() {
 }
 
 export async function POST(req) {
+  if (!isStudyoRequest(req)) return studyoUnauthorized()
   try {
     const items = await req.json()
     const supabase = getClient()

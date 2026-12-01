@@ -3,6 +3,7 @@
 // önceliklendirilmiş Türkçe aksiyon planı üretir. API key tarayıcıya gitmez.
 
 import { NextResponse } from 'next/server'
+import { isStudyoRequest, studyoUnauthorized } from '@/lib/studyo-session'
 
 function buildPrompt(url, results) {
   const parts = [`Analiz edilen site: ${url || 'belirtilmemiş'}`]
@@ -51,6 +52,7 @@ Kurallar:
 - Markdown kullan (başlıklar + madde işaretleri). Kısa, net ve doğrudan ol; gereksiz girişten kaçın.`
 
 export async function POST(request) {
+  if (!isStudyoRequest(request)) return studyoUnauthorized()
   try {
     const { url, results } = await request.json()
     const hasAny = results && (results.hiz || results.seo || results.linkler)

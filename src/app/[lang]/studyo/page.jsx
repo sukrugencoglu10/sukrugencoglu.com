@@ -28,10 +28,12 @@ function LoginScreen({ onSuccess }) {
       const res = await fetch('/api/studyo-auth', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
         body: JSON.stringify({ username, password }),
       })
       const data = await res.json()
       if (data.ok) {
+        // Oturum artık sunucunun verdiği httpOnly çerezde; bu bayrak sadece kısayol
         sessionStorage.setItem('studyo_auth', '1')
         onSuccess()
       } else {
@@ -6474,12 +6476,21 @@ export default function StudyoPage() {
   const [authChecked, setAuthChecked] = useState(false)
 
   useEffect(() => {
-    if (sessionStorage.getItem('studyo_auth') === '1') setAuthed(true)
-    setAuthChecked(true)
+    // Oturumu sunucuya sor: çerez geçerli değilse giriş ekranı gösterilir
+    fetch('/api/studyo-auth', { credentials: 'same-origin', cache: 'no-store' })
+      .then(r => r.json())
+      .then(d => {
+        if (d.ok) sessionStorage.setItem('studyo_auth', '1')
+        else sessionStorage.removeItem('studyo_auth')
+        setAuthed(Boolean(d.ok))
+      })
+      .catch(() => setAuthed(false))
+      .finally(() => setAuthChecked(true))
   }, [])
 
   const handleLogout = () => {
     sessionStorage.removeItem('studyo_auth')
+    fetch('/api/studyo-auth', { method: 'DELETE', credentials: 'same-origin' }).catch(() => {})
     setAuthed(false)
   }
 

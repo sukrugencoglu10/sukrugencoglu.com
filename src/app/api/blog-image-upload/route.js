@@ -4,6 +4,7 @@
 
 import { createClient } from '@supabase/supabase-js'
 import { NextResponse } from 'next/server'
+import { isStudyoRequest, studyoUnauthorized } from '@/lib/studyo-session'
 
 const BUCKET = 'blog-images'
 const MAX_BYTES = 8 * 1024 * 1024 // 8 MB
@@ -27,6 +28,7 @@ function safeName(name) {
 }
 
 export async function POST(req) {
+  if (!isStudyoRequest(req)) return studyoUnauthorized()
   try {
     const form = await req.formData()
     const file = form.get('file')

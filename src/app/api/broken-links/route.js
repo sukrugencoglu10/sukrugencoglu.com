@@ -3,6 +3,7 @@
 // kontrol ederek kırık (4xx/5xx) ve erişilemeyen (timeout/ağ hatası) linkleri raporlar.
 
 import { NextResponse } from 'next/server'
+import { isStudyoRequest, studyoUnauthorized } from '@/lib/studyo-session'
 
 const UA = 'Mozilla/5.0 (compatible; StudyoLinkBot/1.0; +https://sukrugencoglu.com)'
 const MAX_LINKS = 80
@@ -70,6 +71,7 @@ async function pool(items, limit, worker) {
 }
 
 export async function POST(request) {
+  if (!isStudyoRequest(request)) return studyoUnauthorized()
   try {
     const body = await request.json()
     const url = normalizeUrl(body?.url)

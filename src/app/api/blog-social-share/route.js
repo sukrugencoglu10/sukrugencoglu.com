@@ -1,5 +1,6 @@
 import crypto from 'crypto'
 import { NextResponse } from 'next/server'
+import { isStudyoRequest, studyoUnauthorized } from '@/lib/studyo-session'
 
 // RFC 3986 percent-encoding for OAuth 1.0a
 function rfc3986Encode(str) {
@@ -178,7 +179,8 @@ async function postToWebhook(payload) {
   return { ok: true }
 }
 
-export async function GET() {
+export async function GET(request) {
+  if (!isStudyoRequest(request)) return studyoUnauthorized()
   const linkedinConfigured = Boolean(process.env.LINKEDIN_ACCESS_TOKEN)
   const xConfigured = Boolean(
     process.env.X_API_KEY &&
@@ -197,6 +199,7 @@ export async function GET() {
 }
 
 export async function POST(req) {
+  if (!isStudyoRequest(req)) return studyoUnauthorized()
   try {
     const body = await req.json()
     const {

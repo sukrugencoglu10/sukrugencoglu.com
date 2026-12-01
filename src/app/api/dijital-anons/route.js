@@ -1,6 +1,7 @@
 import { createClient } from '@supabase/supabase-js'
 import { revalidatePath } from 'next/cache'
 import { NextResponse } from 'next/server'
+import { isStudyoRequest, studyoUnauthorized } from '@/lib/studyo-session'
 
 function getClient() {
   return createClient(
@@ -28,6 +29,7 @@ export async function GET() {
 
 // POST — sadece studyo admin panelinden çağrılır
 export async function POST(req) {
+  if (!isStudyoRequest(req)) return studyoUnauthorized()
   try {
     const items = await req.json()
     if (!Array.isArray(items)) {
