@@ -2,8 +2,10 @@
 // Bu dosya API key'i güvenli tutar — tarayıcıya asla gönderilmez
 
 import { NextResponse } from 'next/server'
+import { isStudyoRequest, studyoUnauthorized } from '@/lib/studyo-session'
 
 export async function POST(request) {
+  if (!isStudyoRequest(request)) return studyoUnauthorized()
   try {
     const body = await request.json()
     const { prompt } = body

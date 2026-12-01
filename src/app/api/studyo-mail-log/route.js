@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js'
 import { NextResponse } from 'next/server'
+import { isStudyoRequest, studyoUnauthorized } from '@/lib/studyo-session'
 
 // Mail gönderim geçmişi (tek-satır JSON kalıbı — items: gönderim kayıtları dizisi)
 function getClient() {
@@ -9,7 +10,8 @@ function getClient() {
   )
 }
 
-export async function GET() {
+export async function GET(request) {
+  if (!isStudyoRequest(request)) return studyoUnauthorized()
   try {
     const supabase = getClient()
     const { data, error } = await supabase
@@ -35,6 +37,7 @@ export async function GET() {
 
 // Yeni bir gönderim kaydını geçmişin başına ekler.
 export async function POST(req) {
+  if (!isStudyoRequest(req)) return studyoUnauthorized()
   try {
     const kayit = await req.json()
     const supabase = getClient()

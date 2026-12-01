@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js'
 import { NextResponse } from 'next/server'
+import { isStudyoRequest, studyoUnauthorized } from '@/lib/studyo-session'
 
 function getClient() {
   return createClient(
@@ -33,6 +34,7 @@ export async function GET() {
 }
 
 export async function POST(req) {
+  if (!isStudyoRequest(req)) return studyoUnauthorized()
   try {
     const items = await req.json()
     const supabase = getClient()

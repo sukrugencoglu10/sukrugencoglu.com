@@ -18,12 +18,15 @@ export default function KampanyaStudyosuPage() {
 
   useEffect(() => {
     if (typeof window === 'undefined') return
-    if (sessionStorage.getItem('studyo_auth') === '1') {
-      setAuthed(true)
-    } else {
-      router.replace(`/${lang}/studyo`)
-    }
-    setAuthChecked(true)
+    // Oturumu sunucuya sor (httpOnly çerez); geçersizse stüdyo girişine yönlendir
+    fetch('/api/studyo-auth', { credentials: 'same-origin', cache: 'no-store' })
+      .then(r => r.json())
+      .then(d => {
+        if (d.ok) setAuthed(true)
+        else router.replace(`/${lang}/studyo`)
+      })
+      .catch(() => router.replace(`/${lang}/studyo`))
+      .finally(() => setAuthChecked(true))
   }, [router, lang])
 
   if (!authChecked || !authed) {

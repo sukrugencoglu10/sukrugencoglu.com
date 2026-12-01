@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { Resend } from 'resend'
+import { isStudyoRequest, studyoUnauthorized } from '@/lib/studyo-session'
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -16,6 +17,7 @@ function kisisellestir(metin, alici) {
 const bekle = (ms) => new Promise((r) => setTimeout(r, ms))
 
 export async function POST(req) {
+  if (!isStudyoRequest(req)) return studyoUnauthorized()
   try {
     if (!process.env.RESEND_API_KEY) {
       return NextResponse.json(

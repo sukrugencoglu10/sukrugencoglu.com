@@ -4,6 +4,7 @@
 //        | 'generate_draft_from_keyword' | 'translate_to_en'
 
 import { NextResponse } from 'next/server'
+import { isStudyoRequest, studyoUnauthorized } from '@/lib/studyo-session'
 
 const CATEGORIES = ['genel', 'gtm', 'analytics', 'cro', 'otomasyon', 'reklam', 'seo', 'eticaret', 'fullstack']
 
@@ -60,6 +61,7 @@ function extractJson(text) {
 }
 
 export async function POST(request) {
+  if (!isStudyoRequest(request)) return studyoUnauthorized()
   try {
     const body = await request.json()
     const { action } = body

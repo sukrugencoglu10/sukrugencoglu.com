@@ -3,6 +3,7 @@
 // pagespeed.web.dev'in arkasındaki resmi Lighthouse motoru kullanılır.
 
 import { NextResponse } from 'next/server'
+import { isStudyoRequest, studyoUnauthorized } from '@/lib/studyo-session'
 
 const PSI_ENDPOINT = 'https://www.googleapis.com/pagespeedonline/v5/runPagespeed'
 
@@ -39,6 +40,7 @@ function normalizeUrl(raw) {
 }
 
 export async function POST(request) {
+  if (!isStudyoRequest(request)) return studyoUnauthorized()
   try {
     const body = await request.json()
     const url = normalizeUrl(body?.url)

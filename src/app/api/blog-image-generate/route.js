@@ -4,6 +4,7 @@
 
 import { createClient } from '@supabase/supabase-js'
 import { NextResponse } from 'next/server'
+import { isStudyoRequest, studyoUnauthorized } from '@/lib/studyo-session'
 
 const BUCKET = 'blog-images'
 const ALLOWED_RATIOS = {
@@ -26,6 +27,7 @@ function safeName(ext = 'jpg') {
 }
 
 export async function POST(req) {
+  if (!isStudyoRequest(req)) return studyoUnauthorized()
   try {
     const body = await req.json().catch(() => ({}))
     const prompt = String(body.prompt || '').trim()

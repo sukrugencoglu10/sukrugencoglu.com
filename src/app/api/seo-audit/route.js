@@ -4,6 +4,7 @@
 // alt'sız görseller, robots.txt & sitemap.xml kontrolü.
 
 import { NextResponse } from 'next/server'
+import { isStudyoRequest, studyoUnauthorized } from '@/lib/studyo-session'
 
 function normalizeUrl(raw) {
   let url = String(raw || '').trim()
@@ -68,6 +69,7 @@ function decode(str = '') {
 }
 
 export async function POST(request) {
+  if (!isStudyoRequest(request)) return studyoUnauthorized()
   try {
     const body = await request.json()
     const url = normalizeUrl(body?.url)
