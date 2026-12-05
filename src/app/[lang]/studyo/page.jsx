@@ -11,6 +11,7 @@ import PaketWizard from '@/components/studyo/PaketWizard'
 import KampanyaStudyosu from '@/components/studyo/kampanya/KampanyaStudyosu'
 import SiteAnalizi from '@/components/studyo/SiteAnalizi'
 import MailGonderim from '@/components/studyo/MailGonderim'
+import Analiz from '@/components/studyo/analiz/Analiz'
 import DetailModal from '@/components/ui/DetailModal'
 // ─── Login ekranı ─────────────────────────────────────────────────────────────
 function LoginScreen({ onSuccess }) {
@@ -6196,6 +6197,13 @@ const TOOLS = [
     icon: '✉️',
     cat: 'kampanya',
     component: MailGonderim,
+  },
+  {
+    id: 'analiz',
+    label: 'Analiz',
+    icon: '🔖',
+    cat: 'kaynak',
+    component: Analiz,
   },
   {
     id: 'vaka-calismalari',
