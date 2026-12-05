@@ -47,8 +47,27 @@ export default function HizmetlerPage() {
       <ServiceListLd items={servicesTR} lang="tr" />
       <ServicesSection />
       <section className="bg-surface-secondary/30 border-t border-border py-12 sm:py-16">
-        <div className="container-site">
-          <div className="max-w-3xl mx-auto bg-white rounded-2xl border border-border p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
+        <div className="container-site flex flex-col gap-4">
+          <div className="max-w-3xl w-full mx-auto bg-ink rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
+            <div>
+              <div className="text-[11px] font-bold tracking-widest uppercase text-orange mb-1">
+                Dijital Dönüşüm
+              </div>
+              <h3 className="text-lg sm:text-xl font-extrabold text-white leading-snug mb-1">
+                Maliyet düşüren, müşteri getiren sistemler
+              </h3>
+              <p className="text-sm text-white/75">
+                Otomasyon, ölçüm ve veri altyapısı. Kazancınızı hesaplayın.
+              </p>
+            </div>
+            <Link
+              href="/tr/dijital-donusum"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-orange text-white text-sm font-semibold hover:bg-orange-dark transition shrink-0"
+            >
+              Çözümleri inceleyin →
+            </Link>
+          </div>
+          <div className="max-w-3xl w-full mx-auto bg-white rounded-2xl border border-border p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
             <div>
               <div className="text-[11px] font-bold tracking-widest uppercase text-orange mb-1">
                 Hazır Paketler
