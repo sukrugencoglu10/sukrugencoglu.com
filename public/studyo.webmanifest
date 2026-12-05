@@ -1,0 +1,17 @@
+{
+  "id": "/studyo",
+  "name": "Stüdyo | Şükrü Gençoğlu",
+  "short_name": "Stüdyo",
+  "description": "Şükrü Gençoğlu iç araçları: site analizi, müşteri tarama, kampanya ve mail gönderimi.",
+  "lang": "tr",
+  "start_url": "/tr/studyo",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1e6296",
+  "icons": [
+    { "src": "/studyo-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/studyo-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/studyo-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
