@@ -13,6 +13,7 @@ import SiteAnalizi from '@/components/studyo/SiteAnalizi'
 import MailGonderim from '@/components/studyo/MailGonderim'
 import Analiz from '@/components/studyo/analiz/Analiz'
 import MusteriTarama from '@/components/studyo/MusteriTarama'
+import InsaatAiStudyosu from '@/components/studyo/InsaatAiStudyosu'
 import DetailModal from '@/components/ui/DetailModal'
 // ─── Login ekranı ─────────────────────────────────────────────────────────────
 function LoginScreen({ onSuccess }) {
@@ -6240,6 +6241,13 @@ const TOOLS = [
     icon: '🔍',
     cat: 'satis',
     component: MusteriTarama,
+  },
+  {
+    id: 'insaat-ai-studyosu',
+    label: 'İnşaat YZ Demo',
+    icon: '🏗️',
+    cat: 'satis',
+    component: InsaatAiStudyosu,
   },
   {
     id: 'paketler',

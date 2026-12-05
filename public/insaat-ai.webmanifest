@@ -1,0 +1,17 @@
+{
+  "id": "/tr/studyo/insaat-ai",
+  "name": "İnşaat YZ Stüdyosu",
+  "short_name": "İnşaat YZ",
+  "description": "İnşaat malzemeleri sektörü için Gemini destekli teklif, PDF fiyat listesi, metraj, takip ve soğuk mesaj stüdyosu.",
+  "lang": "tr",
+  "start_url": "/tr/studyo/insaat-ai",
+  "scope": "/tr/studyo/insaat-ai",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#d95f02",
+  "icons": [
+    { "src": "/insaat-ai-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/insaat-ai-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/insaat-ai-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
