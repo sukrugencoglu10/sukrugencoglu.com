@@ -5,6 +5,7 @@ import type { Lang } from "@/context/LanguageContext";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import FloatingWhatsApp from "@/components/ui/FloatingWhatsApp";
+import AccessibilityWidget from "@/components/ui/AccessibilityWidget";
 
 const validLangs: Lang[] = ["tr", "en"];
 const baseUrl = "https://www.sukrugencoglu.com";
@@ -49,10 +50,16 @@ export default async function LangLayout({
 
   return (
     <LanguageProvider initialLang={lang as Lang}>
+      <a href="#main-content" className="skip-link">
+        {lang === "en" ? "Skip to content" : "İçeriğe geç"}
+      </a>
       <Navbar />
-      <main>{children}</main>
+      <main id="main-content" tabIndex={-1} className="outline-none">
+        {children}
+      </main>
       <Footer />
       <FloatingWhatsApp />
+      <AccessibilityWidget />
     </LanguageProvider>
   );
 }
