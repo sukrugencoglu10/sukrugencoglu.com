@@ -12,6 +12,7 @@ import KampanyaStudyosu from '@/components/studyo/kampanya/KampanyaStudyosu'
 import SiteAnalizi from '@/components/studyo/SiteAnalizi'
 import MailGonderim from '@/components/studyo/MailGonderim'
 import Analiz from '@/components/studyo/analiz/Analiz'
+import MusteriTarama from '@/components/studyo/MusteriTarama'
 import DetailModal from '@/components/ui/DetailModal'
 // ─── Login ekranı ─────────────────────────────────────────────────────────────
 function LoginScreen({ onSuccess }) {
@@ -6232,6 +6233,13 @@ const TOOLS = [
     icon: '◉',
     cat: 'reklam',
     component: YzHaritasi,
+  },
+  {
+    id: 'musteri-tarama',
+    label: 'Müşteri Tarama',
+    icon: '🔍',
+    cat: 'satis',
+    component: MusteriTarama,
   },
   {
     id: 'paketler',
