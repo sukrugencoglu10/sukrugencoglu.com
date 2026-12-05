@@ -1,49 +1,39 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
-#node_modules/
+# dependencies
+node_modules
+
+# next.js / build output
 .next/
 out/
 build/
-.env*
-.DS_Store
+dist/
 
 # testing
 /coverage
 
-# next.js
-/.next/
-/out/
+# env files
+.env*
 
-# production
-/build
+# vercel
+.vercel
+
+# typescript (Next.js generates these)
+*.tsbuildinfo
+next-env.d.ts
+
+# logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
 # misc
 .DS_Store
 *.pem
 
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# local env files
-.env*.local
-
-# vercel
-.vercel
-
-# typescript
-*.tsbuildinfo
-next-env.d.ts
-
 # Claude/Agent
 .claude
 
-
-# NEXT.JS-SPECIFIC
-.next/
-out/
-dist/
-build/
-*.log
-node_modules
+# local brand source files (not used by the site)
+/kurumsal/
