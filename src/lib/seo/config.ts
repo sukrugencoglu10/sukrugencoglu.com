@@ -49,6 +49,7 @@ export const siteConfig: SeoConfig = {
     "/": { tr: "/", en: "/" },
     "/hakkimda": { tr: "/hakkimda", en: "/about" },
     "/hizmetler": { tr: "/hizmetler", en: "/services" },
+    "/dijital-donusum": { tr: "/dijital-donusum", en: "/digital-transformation" },
     "/calismalar": { tr: "/calismalar", en: "/work" },
     "/iletisim": { tr: "/iletisim", en: "/contact" },
     "/nasil-calisiriz": { tr: "/nasil-calisiriz", en: "/how-we-work" },

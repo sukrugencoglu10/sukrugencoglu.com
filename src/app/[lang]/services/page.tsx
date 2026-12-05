@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import ServicesSection from "@/components/sections/ServicesSection";
 import { BreadcrumbLd, ServiceListLd } from "@/lib/seo/JsonLd";
 import { siteConfig } from "@/lib/seo/config";
@@ -45,6 +46,29 @@ export default function ServicesPage() {
       <BreadcrumbLd items={breadcrumbs} />
       <ServiceListLd items={servicesEN} lang="en" />
       <ServicesSection />
+      <section className="bg-surface-secondary/30 border-t border-border py-12 sm:py-16">
+        <div className="container-site">
+          <div className="max-w-3xl mx-auto bg-ink rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
+            <div>
+              <div className="text-[11px] font-bold tracking-widest uppercase text-orange mb-1">
+                Digital Transformation
+              </div>
+              <h3 className="text-lg sm:text-xl font-extrabold text-white leading-snug mb-1">
+                Systems that cut costs and win customers
+              </h3>
+              <p className="text-sm text-white/75">
+                Automation, tracking and data infrastructure. Calculate your savings.
+              </p>
+            </div>
+            <Link
+              href="/en/digital-transformation"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-orange text-white text-sm font-semibold hover:bg-orange-dark transition shrink-0"
+            >
+              Explore solutions →
+            </Link>
+          </div>
+        </div>
+      </section>
     </>
   );
 }
