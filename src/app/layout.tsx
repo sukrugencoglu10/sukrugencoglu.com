@@ -4,6 +4,7 @@ import Script from "next/script";
 import { headers } from "next/headers";
 import { OrganizationLd, WebSiteLd } from "@/lib/seo/JsonLd";
 import { siteConfig } from "@/lib/seo/config";
+import { A11Y_INIT_SCRIPT } from "@/lib/a11y";
 import "./globals.css";
 
 const inter = Outfit({
@@ -48,8 +49,11 @@ export default async function RootLayout({
   const lang = h.get("x-lang") ?? "tr";
 
   return (
-    <html lang={lang} className={`${inter.variable} ${signature.variable}`}>
+    // suppressHydrationWarning: erişilebilirlik init script'i <html>'e sınıf/stil ekler
+    <html lang={lang} className={`${inter.variable} ${signature.variable}`} suppressHydrationWarning>
       <body className="bg-white text-ink font-sans antialiased">
+        {/* Kayıtlı erişilebilirlik ayarlarını ilk boyamadan önce uygula */}
+        <script dangerouslySetInnerHTML={{ __html: A11Y_INIT_SCRIPT }} />
         {/* Google Tag Manager — ilk kullanıcı etkileşiminde veya 5.5sn sonra yüklenir; dataLayer en başta hazırdır */}
         <Script
           id="gtm-script"

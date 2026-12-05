@@ -304,3 +304,116 @@
     display: none !important;
   }
 }
+
+/* ─────────────────────────────────────────────────────────────
+   Erişilebilirlik paneli (AccessibilityWidget + lib/a11y.ts)
+   Sınıflar <html> üzerine eklenir. Panelin kendisi (#a11y-widget)
+   yazı tipi / aralık değişikliklerinden etkilenmez.
+   ───────────────────────────────────────────────────────────── */
+
+/* Satır aralığı (WCAG 1.4.12) */
+html.a11y-lh body :where(p, li, dd, dt, blockquote, td, th, label, summary, h1, h2, h3, h4, h5, h6):not(#a11y-widget *) {
+  line-height: 1.9 !important;
+}
+
+/* Harf ve kelime aralığı (WCAG 1.4.12) */
+html.a11y-ls body *:not(#a11y-widget, #a11y-widget *) {
+  letter-spacing: 0.12em !important;
+  word-spacing: 0.16em !important;
+}
+
+/* Okunabilir yazı tipi */
+html.a11y-font body *:not(svg, svg *, #a11y-widget, #a11y-widget *) {
+  font-family: Verdana, Tahoma, Arial, sans-serif !important;
+}
+
+/* Bağlantıları vurgula */
+html.a11y-links body a:not(#a11y-widget *) {
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+  text-decoration-thickness: 2px !important;
+  outline: 2px solid #1e6296 !important;
+  outline-offset: 2px !important;
+  border-radius: 3px;
+}
+
+/* Belirgin klavye odağı */
+html.a11y-focus *:focus-visible {
+  outline: 3px solid #ff6b00 !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 7px rgba(255, 107, 0, 0.25) !important;
+}
+
+/* Animasyonları durdur */
+html.a11y-motion *,
+html.a11y-motion *::before,
+html.a11y-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Büyük imleç */
+html.a11y-cursor,
+html.a11y-cursor * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 24 24'%3E%3Cpath d='M4 2l15 11.5-6.6.9 4 7.6-2.9 1.5-4-7.7L4 20.5z' fill='%23111' stroke='%23fff' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") 6 3, auto !important;
+}
+html.a11y-cursor :is(a, button, summary, label, select, [role="button"], input[type="range"], input[type="checkbox"]),
+html.a11y-cursor :is(a, button, summary, label, [role="button"]) * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 24 24'%3E%3Cpath d='M9 11V4.5a1.5 1.5 0 013 0V10l5.2.9a2 2 0 011.6 2.3l-1 5.3A3 3 0 0114.9 21h-4.3a3 3 0 01-2.4-1.2L4.6 15a1.6 1.6 0 012.3-2.2L9 14.5z' fill='%23111' stroke='%23fff' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E") 18 4, pointer !important;
+}
+
+/* Renk modları: tüm sayfanın üstüne binen, tıklamayı engellemeyen bir katman.
+   Element'lere filter vermek position:fixed öğeleri bozduğu için backdrop-filter kullanılır. */
+html[data-a11y-color] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2147483000;
+}
+html[data-a11y-color="contrast"] body::after {
+  backdrop-filter: contrast(1.6);
+}
+html[data-a11y-color="dark"] body::after {
+  backdrop-filter: invert(1) hue-rotate(180deg);
+}
+html[data-a11y-color="grayscale"] body::after {
+  backdrop-filter: grayscale(1);
+}
+html[data-a11y-color="lowsat"] body::after {
+  backdrop-filter: saturate(0.35);
+}
+
+/* Sesli okuma modu: okunabilir öğeleri işaretle */
+html.a11y-tts body :where(p, li, h1, h2, h3, h4, h5, h6, dd, dt, blockquote, td, label, summary):not(#a11y-widget *):hover {
+  background-color: rgba(30, 98, 150, 0.1);
+  outline: 2px dashed rgba(30, 98, 150, 0.5);
+  outline-offset: 2px;
+  cursor: help;
+}
+.a11y-speaking {
+  background-color: rgba(255, 107, 0, 0.15) !important;
+  outline: 2px solid #ff6b00 !important;
+}
+
+/* İçeriğe geç bağlantısı */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 2147483002;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #111;
+  color: #fff;
+  font-weight: 700;
+  transform: translateY(-200%);
+  transition: transform 0.15s;
+}
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 3px solid #ff6b00;
+  outline-offset: 2px;
+}
