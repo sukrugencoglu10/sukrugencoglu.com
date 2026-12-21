@@ -1,0 +1,255 @@
+/* globals.css <html>'e zoom: 67% uygular; dvh bundan etkilenmediği için tam ekran 100/0.67 dvh'dir. */
+.root {
+  --vh: 1.4925dvh;
+  --nav: 78px;
+  background: #26232c;
+  color: #f2ece2;
+}
+
+.track {
+  position: relative;
+  height: calc(var(--vh) * (100 + var(--steps) * 40) - var(--nav));
+}
+.stage {
+  position: sticky;
+  top: var(--nav);
+  height: calc(var(--vh) * 100 - var(--nav));
+  overflow: hidden;
+}
+.canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+  opacity: 0;
+  transition: opacity 0.9s ease-out;
+}
+.ready {
+  opacity: 1;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(24, 22, 28, 0.85), rgba(24, 22, 28, 0) 42%);
+}
+.overlay button,
+.toggle {
+  pointer-events: auto;
+}
+
+/* Sol ve sağ altta sabit erişilebilirlik ve WhatsApp düğmeleri var; başlık onların arasında kalır */
+.caption {
+  position: absolute;
+  left: 120px;
+  right: 120px;
+  bottom: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 20px 40px;
+}
+.title {
+  font-size: clamp(64px, 11vw, 190px);
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+.kicker {
+  font-size: 19px;
+  letter-spacing: 0.04em;
+  margin-bottom: 14px;
+  color: rgba(242, 236, 226, 0.85);
+}
+.look {
+  min-height: 56px;
+  padding: 0 28px;
+  border-radius: 99px;
+  background: #f2ece2;
+  color: #1f1d24;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.look:hover {
+  background: #fff;
+}
+
+.arrows {
+  position: absolute;
+  left: 40px;
+  top: 40px;
+  display: flex;
+  gap: 12px;
+}
+.round {
+  width: 60px;
+  height: 60px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  cursor: pointer;
+  background: rgba(38, 35, 44, 0.6);
+}
+.round:hover {
+  background: #f2ece2;
+  color: #1f1d24;
+}
+.round:disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.side {
+  position: absolute;
+  right: 40px;
+  top: 40px;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 28px;
+  text-align: right;
+}
+.hint {
+  font-size: 18px;
+  line-height: 1.5;
+}
+.toggle {
+  display: inline-flex;
+  padding: 4px;
+  gap: 4px;
+  border: 1px solid rgba(242, 236, 226, 0.4);
+  border-radius: 99px;
+  background: rgba(38, 35, 44, 0.6);
+}
+.toggle button {
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 99px;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.toggle button[aria-pressed="true"] {
+  background: #f2ece2;
+  color: #1f1d24;
+}
+
+.root button:focus-visible,
+.root a:focus-visible,
+.dialog button:focus-visible,
+.dialog a:focus-visible {
+  outline: 3px solid #f3b562;
+  outline-offset: 3px;
+}
+
+/* liste */
+.list {
+  max-width: 1440px;
+  min-height: calc(var(--vh) * 100 - var(--nav));
+  margin: 0 auto;
+  padding: 64px 5% 160px;
+}
+.listHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 48px;
+}
+.listHead :is(h1, h2) {
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 40px;
+}
+.card {
+  width: 100%;
+  height: 100%;
+  min-height: 380px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  color: #fff;
+  border: 10px solid #b8893e;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-6px);
+}
+.cardResult {
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1.08;
+  margin: 24px 0 auto;
+}
+
+/* detay */
+.dialog {
+  --vh: 1.4925dvh;
+  margin: 0 0 0 auto;
+  width: min(760px, 100%);
+  max-width: none;
+  height: calc(var(--vh) * 100);
+  max-height: none;
+  padding: 48px;
+  background: #fff;
+  color: #111;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.dialog::backdrop {
+  background: rgba(20, 18, 24, 0.65);
+}
+.dialog[open] {
+  animation: slide 0.4s cubic-bezier(0.1, 0.85, 0.2, 1);
+}
+@keyframes slide {
+  from {
+    transform: translateX(60px);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 1100px) {
+  .caption {
+    left: 32px;
+    right: 32px;
+    bottom: 150px;
+  }
+  .title {
+    font-size: clamp(56px, 17vw, 130px);
+  }
+  .arrows {
+    left: 24px;
+    top: 24px;
+  }
+  .side {
+    right: 24px;
+    top: 24px;
+  }
+  .dialog {
+    padding: 32px 24px 48px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dialog[open] {
+    animation: none;
+  }
+  .canvas,
+  .card {
+    transition: none;
+  }
+}

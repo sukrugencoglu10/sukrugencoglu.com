@@ -41,7 +41,7 @@ export default function Navbar() {
       setActiveSection("process");
       return;
     }
-    if (pathname.endsWith("/work") || pathname.endsWith("/calismalar")) {
+    if (["/work", "/calismalar", "/gallery", "/galeri"].some((p) => pathname.endsWith(p))) {
       setActiveSection("work");
       return;
     }

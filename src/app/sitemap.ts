@@ -46,6 +46,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       tr: [
         { path: "/", priority: 1, changeFrequency: "weekly" },
         { path: "/calismalar", priority: 0.8, changeFrequency: "weekly" },
+        { path: "/galeri", priority: 0.7, changeFrequency: "weekly" },
         { path: "/hakkimda", priority: 0.8, changeFrequency: "monthly" },
         { path: "/hizmetler", priority: 0.8, changeFrequency: "monthly" },
         { path: "/dijital-donusum", priority: 0.8, changeFrequency: "monthly" },
@@ -57,6 +58,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       en: [
         { path: "/", priority: 1, changeFrequency: "weekly" },
         { path: "/work", priority: 0.8, changeFrequency: "weekly" },
+        { path: "/gallery", priority: 0.7, changeFrequency: "weekly" },
         { path: "/about", priority: 0.8, changeFrequency: "monthly" },
         { path: "/services", priority: 0.8, changeFrequency: "monthly" },
         { path: "/digital-transformation", priority: 0.8, changeFrequency: "monthly" },

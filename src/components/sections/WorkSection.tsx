@@ -2,6 +2,8 @@
 
 import { useLanguage } from "@/context/LanguageContext";
 import Badge from "@/components/ui/Badge";
+import Button from "@/components/ui/Button";
+import { GALERI_PATHS } from "@/lib/galeri/content";
 import ProjectTable from "@/components/ui/ProjectTable";
 import type { Project } from "@/lib/projects";
 
@@ -19,6 +21,9 @@ export default function WorkSection({ initialProjects }: { initialProjects?: Pro
             <span className="text-accent">{t.work.title_accent}</span>
           </h2>
           <p className="text-ink-muted max-w-md">{t.work.subtitle}</p>
+          <Button href={GALERI_PATHS[lang]} variant="outline">
+            {lang === "tr" ? "3D galeride gez" : "Walk the 3D gallery"}
+          </Button>
         </div>
 
         {/* Proje tablosu (eski sitedeki gibi genişleyebilir tablo yapısı) */}

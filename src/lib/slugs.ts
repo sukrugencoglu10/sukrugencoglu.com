@@ -6,6 +6,7 @@ export const PAGE_SLUGS: Record<Lang, Record<string, string>> = {
     about: "hakkimda",
     process: "studyo",
     work: "calismalar",
+    gallery: "galeri",
     contact: "blog-yazilari",
   },
   en: {
@@ -13,6 +14,7 @@ export const PAGE_SLUGS: Record<Lang, Record<string, string>> = {
     about: "about",
     process: "studyo",
     work: "work",
+    gallery: "gallery",
     contact: "blog-posts",
   },
 };

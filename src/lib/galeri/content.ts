@@ -1,0 +1,56 @@
+export const GALERI_PATHS = { tr: "/tr/galeri", en: "/en/gallery" } as const;
+
+export const galeriContent = {
+  tr: {
+    meta: {
+      title: "3D Vaka Galerisi | Şükrü Gençoğlu",
+      description:
+        "Reklam, ölçümleme ve web projelerinin sonuçlarını üç boyutlu bir sergi salonunda gezin; her tabloda bir vaka çalışması.",
+    },
+    home: "Ana Sayfa",
+    heading: "Vaka Galerisi",
+    listHeading: "Tüm vaka çalışmaları",
+    viewLabel: "Görünüm",
+    gallery: "Galeri",
+    list: "Liste",
+    prev: "Önceki tablo",
+    next: "Sonraki tablo",
+    look: "Yakından bak",
+    open: "Detayı aç",
+    close: "Kapat",
+    hintWalk: ["Yürümek için kaydır ya da sürükle", "Yaklaşmak için tabloya tıkla"],
+    hintFocus: ["Detay için tabloya tekrar tıkla", "Geri dönmek için Esc ya da boşluğa tıkla"],
+    problem: "Problem",
+    solution: "Çözüm",
+    cta: "Benzer bir proje konuşalım",
+    whatsappMessage: (company: string) => `Merhaba, galerideki ${company} çalışmasını inceledim. Benzer bir proje konuşmak istiyorum.`,
+    empty: "Henüz vaka çalışması yok.",
+    emptyLink: "Çalışmalar sayfasına git",
+  },
+  en: {
+    meta: {
+      title: "3D Case Gallery | Şükrü Gençoğlu",
+      description:
+        "Walk through the results of advertising, tracking and web projects in a 3D exhibition hall, with one case study in every frame.",
+    },
+    home: "Home",
+    heading: "Case Gallery",
+    listHeading: "All case studies",
+    viewLabel: "View",
+    gallery: "Gallery",
+    list: "List",
+    prev: "Previous frame",
+    next: "Next frame",
+    look: "Look closer",
+    open: "Open details",
+    close: "Close",
+    hintWalk: ["Scroll or drag to walk", "Click a frame to get closer"],
+    hintFocus: ["Click the frame again for details", "Press Esc or click away to step back"],
+    problem: "Problem",
+    solution: "Solution",
+    cta: "Discuss a similar project",
+    whatsappMessage: (company: string) => `Hi, I saw the ${company} project in your gallery. I'd like to discuss something similar.`,
+    empty: "No case studies yet.",
+    emptyLink: "Go to the work page",
+  },
+};
