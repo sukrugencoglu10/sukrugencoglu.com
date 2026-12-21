@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { CSSProperties } from "react";
 import Link from "next/link";
 import type { Project } from "@/lib/projects";
 import type { Gallery } from "@/lib/galeri/scene";
@@ -25,11 +24,12 @@ export default function GaleriPage({ lang, projects }: { lang: Lang; projects: P
   const [focused, setFocused] = useState<number | null>(null);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
-  const trackRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const galleryRef = useRef<Gallery | null>(null);
+  // Yürüyüş ilerlemesi (0..1) sayfa kaydırmasından bağımsız tutulur; galeri gezilirken sayfa yerinde kalır
+  const progressRef = useRef(0);
 
   const open = useCallback(
     (i: number) => {
@@ -47,44 +47,46 @@ export default function GaleriPage({ lang, projects }: { lang: Lang; projects: P
     [projects, lang]
   );
 
-  // <html> zoom'lu olduğundan offsetHeight değil, kaydırmayla aynı birimdeki rect'ler kullanılır
-  const measure = useCallback(() => {
-    const a = trackRef.current?.getBoundingClientRect();
-    const b = stageRef.current?.getBoundingClientRect();
-    if (!a || !b) return null;
-    const range = a.height - b.height;
-    return { range, progress: Math.min(1, Math.max(0, (b.top - a.top) / range)) };
-  }, []);
-
-  const scrollSteps = useCallback(
-    (n: number) => {
-      const m = measure();
-      if (m) window.scrollBy({ top: (n / steps) * m.range, behavior: "instant" });
+  const setProgress = useCallback(
+    (p: number) => {
+      const next = Math.min(1, Math.max(0, p));
+      progressRef.current = next;
+      galleryRef.current?.setProgress(next);
+      setStep(Math.round(next * steps));
     },
-    [measure, steps]
+    [steps]
   );
 
-  // Oklar her zaman tam bir tablonun önünde durur
-  const goToStep = (n: number) => {
-    const m = measure();
-    if (m) window.scrollBy({ top: (n / steps - m.progress) * m.range, behavior: "smooth" });
-  };
+  const scrollSteps = useCallback(
+    (n: number) => setProgress(progressRef.current + n / steps),
+    [setProgress, steps]
+  );
+
+  // Oklar her zaman tam bir tablonun önünde durur; kamera yumuşak geçişi sahne kendisi yapar
+  const goToStep = (n: number) => setProgress(n / steps);
 
   useEffect(() => {
     if (view !== "gallery" || !count) return;
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    const stage = stageRef.current;
+    if (!canvas || !stage) return;
     let cancelled = false;
     let gallery: Gallery | null = null;
 
-    const onScroll = () => {
-      const m = measure();
-      if (!m) return;
-      gallery?.setProgress(m.progress);
-      setStep(Math.round(m.progress * steps));
+    // Fare tekerleği salonda yürütür; sayfa yalnızca salonun başında/sonunda kayar
+    const onWheel = (e: WheelEvent) => {
+      if (dialogRef.current?.open || e.ctrlKey) return;
+      const raw = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      const delta = raw * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1);
+      const p = progressRef.current;
+      if ((delta > 0 && p >= 1) || (delta < 0 && p <= 0) || !delta) return;
+      e.preventDefault();
+      // Bir tablo adımı ≈ ekran yüksekliğinin %40'ı kadar tekerlek
+      scrollSteps(delta / (window.innerHeight * 0.4));
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && !dialogRef.current?.open) gallery?.stepBack();
+      if (dialogRef.current?.open) return;
+      if (e.key === "Escape") gallery?.stepBack();
     };
 
     (async () => {
@@ -109,9 +111,9 @@ export default function GaleriPage({ lang, projects }: { lang: Lang; projects: P
           onDrag: scrollSteps,
         });
         galleryRef.current = gallery;
-        window.addEventListener("scroll", onScroll, { passive: true });
+        gallery.setProgress(progressRef.current);
+        stage.addEventListener("wheel", onWheel, { passive: false });
         window.addEventListener("keydown", onKey);
-        onScroll();
         setReady(true);
       } catch {
         // WebGL yok ya da sahne yüklenemedi
@@ -121,14 +123,14 @@ export default function GaleriPage({ lang, projects }: { lang: Lang; projects: P
 
     return () => {
       cancelled = true;
-      window.removeEventListener("scroll", onScroll);
+      stage.removeEventListener("wheel", onWheel);
       window.removeEventListener("keydown", onKey);
       gallery?.destroy();
       galleryRef.current = null;
       setReady(false);
       setFocused(null);
     };
-  }, [view, count, projects, lang, steps, open, measure, scrollSteps]);
+  }, [view, count, projects, lang, steps, open, scrollSteps]);
 
   const switchView = (v: "gallery" | "list") => {
     setView(v);
@@ -163,7 +165,7 @@ export default function GaleriPage({ lang, projects }: { lang: Lang; projects: P
   return (
     <section className={s.root}>
       {view === "gallery" && (
-        <div ref={trackRef} className={s.track} style={{ "--steps": steps } as CSSProperties}>
+        <div>
           <div ref={stageRef} className={s.stage}>
             <canvas ref={canvasRef} className={`${s.canvas} ${ready ? s.ready : ""}`} aria-hidden="true" />
             <div className={s.overlay}>

@@ -6,13 +6,10 @@
   color: #f2ece2;
 }
 
-.track {
-  position: relative;
-  height: calc(var(--vh) * (100 + var(--steps) * 40) - var(--nav));
-}
+/* Salon tek ekran yüksekliğinde; yürüyüş sayfayı kaydırmaz (tekerlek, sürükleme, oklar içeride işlenir) */
 .stage {
-  position: sticky;
-  top: var(--nav);
+  position: relative;
+  overscroll-behavior: contain;
   height: calc(var(--vh) * 100 - var(--nav));
   overflow: hidden;
 }
